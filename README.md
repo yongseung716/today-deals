@@ -37,7 +37,8 @@ assets/products/*.webp  상품 썸네일 (자체 제작 일러스트)
       "date": "2026-12-30",
       "image": "assets/products/balaclava.webp",
       "url": "https://www.coupang.com/vp/products/8487406398",
-      "affiliate_url": ""
+      "affiliate_url": "",
+      "widget_url": "https://coupa.ng/cskiCp"
     }
   ]
 }
@@ -55,18 +56,24 @@ assets/products/*.webp  상품 썸네일 (자체 제작 일러스트)
 | `items[].image` | | 썸네일 경로 또는 이미지 URL. 사각형 이미지 권장, 비우면 `assets/products/placeholder.webp` |
 | `items[].url` | ✔ | 일반 상품 링크 (쿠팡 상품 페이지 등) |
 | `items[].affiliate_url` | | **쿠팡 파트너스 추적 링크**. 값이 있으면 `url`보다 우선해서 이 링크로 연결됨 |
+| `items[].widget_url` | | **쿠팡 파트너스 공식 위젯 코드의 `src` 주소**(예: `https://coupa.ng/cskiCp`). 값이 있으면 카드 썸네일·가격 대신 공식 위젯(120×240 iframe)을 그대로 보여 줌 |
 | `items[].badge` | | 배지 문구를 직접 바꾸고 싶을 때만 (기본: `오늘 특가` / `추천템`) |
 | `items[].id` | | 관리용 식별자 (없어도 됨) |
 
 ### 수익 링크(쿠팡 파트너스)로 전환하기
 
-지금은 각 상품의 `affiliate_url`이 비어 있어 `url`(일반 상품 페이지)로 연결됩니다.
-쿠팡 파트너스에서 발급받은 **단축 링크**를 해당 상품의 `affiliate_url`에 붙여 넣기만 하면 그 상품 카드의 `보러 가기 →` 버튼이 곧바로 수익 링크로 바뀝니다.
+쿠팡 파트너스에서 발급받은 **단축 링크**를 해당 상품의 `affiliate_url`에 붙여 넣으면 그 상품 카드의 `보러 가기 →` 버튼이 곧바로 수익 링크로 바뀝니다.
 
 ```json
 "url": "https://www.coupang.com/vp/products/8487406398",
 "affiliate_url": "https://link.coupang.com/a/..."
 ```
+
+### 공식 위젯 넣기
+
+쿠팡 파트너스에서 받은 위젯 코드가 `<iframe src="https://coupa.ng/..." width="120" height="240" ...>` 형태라면, `src` 주소만 `widget_url`에 넣으면 됩니다.
+`app.js`가 `120×240` iframe을 공식 코드의 속성(`frameborder`, `scrolling`, `referrerpolicy="unsafe-url"`) 그대로 카드 안에 넣어 보여 줍니다. 위젯 안의 상품 사진·실시간 가격·제휴 추적 링크는 쿠팡이 직접 제공하므로 따로 복사하거나 고치지 않습니다.
+`widget_url`이 있는 카드는 썸네일·가격·`보러 가기` 버튼 대신 위젯과 제품명·배지·안내 문구만 표시합니다.
 
 ### 오늘 특가 올리기
 

@@ -133,7 +133,14 @@
         : (type === 'deal' ? '오늘 특가' : '추천템'),
       image: typeof it.image === 'string' && it.image.trim() ? it.image.trim() : DEFAULT_IMAGE,
       link: pickLink(it),
+      widget: pickWidget(it),
     };
+  }
+
+  // Official Coupang Partners widget URL (optional). Only http(s) URLs are accepted.
+  function pickWidget(it) {
+    const v = typeof it.widget_url === 'string' ? it.widget_url.trim() : '';
+    return /^https?:\/\//i.test(v) ? v : '';
   }
 
   // affiliate_url wins when present; otherwise url. Only http(s) links are accepted.
@@ -182,47 +189,39 @@
 
   function renderCard(it, index) {
     const card = document.createElement('article');
-    card.className = 'card';
+    card.className = 'card' + (it.widget ? ' card-widget' : '');
     card.dataset.type = it.type;
     card.dataset.id = it.id;
     card.style.setProperty('--i', String(Math.min(index, 8)));
 
-    // thumbnail
-    const thumb = document.createElement(it.link ? 'a' : 'div');
-    thumb.className = 'thumb';
-    if (it.link) {
-      thumb.href = it.link;
-      thumb.target = '_blank';
-      thumb.rel = 'sponsored noopener noreferrer';
-      thumb.tabIndex = -1;
-      thumb.setAttribute('aria-hidden', 'true');
-    }
-    const img = document.createElement('img');
-    img.src = it.image;
-    img.alt = '';
-    img.loading = 'lazy';
-    img.decoding = 'async';
-    img.width = 800;
-    img.height = 800;
-    img.addEventListener('error', () => {
-      if (img.src.indexOf(DEFAULT_IMAGE) === -1) img.src = DEFAULT_IMAGE;
-    });
-    thumb.appendChild(img);
-
-    const badge = document.createElement('span');
-    badge.className = 'badge' + (it.type === 'deal' ? ' badge-deal' : '');
-    badge.textContent = it.badge;
-    thumb.appendChild(badge);
-    card.appendChild(thumb);
+    card.appendChild(it.widget ? renderWidget(it) : renderThumb(it));
 
     // body
     const body = document.createElement('div');
     body.className = 'card-body';
 
+    if (it.widget) {
+      // No thumbnail overlay on widget cards, so the badge sits inline above the name.
+      const badge = document.createElement('span');
+      badge.className = 'badge badge-inline' + (it.type === 'deal' ? ' badge-deal' : '');
+      badge.textContent = it.badge;
+      body.appendChild(badge);
+    }
+
     const name = document.createElement('h2');
     name.className = 'name';
     name.textContent = it.name;
     body.appendChild(name);
+
+    if (it.widget) {
+      // The official widget carries the live photo, price and affiliate link.
+      const hint = document.createElement('p');
+      hint.className = 'widget-hint';
+      hint.textContent = '공식 위젯에서 실시간 가격 확인 · 탭하면 쿠팡으로 이동';
+      body.appendChild(hint);
+      card.appendChild(body);
+      return card;
+    }
 
     if (it.price) {
       const price = document.createElement('p');
@@ -261,6 +260,52 @@
 
     card.appendChild(body);
     return card;
+  }
+
+  function renderThumb(it) {
+    const thumb = document.createElement(it.link ? 'a' : 'div');
+    thumb.className = 'thumb';
+    if (it.link) {
+      thumb.href = it.link;
+      thumb.target = '_blank';
+      thumb.rel = 'sponsored noopener noreferrer';
+      thumb.tabIndex = -1;
+      thumb.setAttribute('aria-hidden', 'true');
+    }
+    const img = document.createElement('img');
+    img.src = it.image;
+    img.alt = '';
+    img.loading = 'lazy';
+    img.decoding = 'async';
+    img.width = 800;
+    img.height = 800;
+    img.addEventListener('error', () => {
+      if (img.src.indexOf(DEFAULT_IMAGE) === -1) img.src = DEFAULT_IMAGE;
+    });
+    thumb.appendChild(img);
+
+    const badge = document.createElement('span');
+    badge.className = 'badge' + (it.type === 'deal' ? ' badge-deal' : '');
+    badge.textContent = it.badge;
+    thumb.appendChild(badge);
+    return thumb;
+  }
+
+  function renderWidget(it) {
+    const stage = document.createElement('div');
+    stage.className = 'widget-stage';
+
+    const iframe = document.createElement('iframe');
+    iframe.src = it.widget;
+    iframe.width = '120';
+    iframe.height = '240';
+    iframe.setAttribute('frameborder', '0');
+    iframe.setAttribute('scrolling', 'no');
+    iframe.setAttribute('referrerpolicy', 'unsafe-url');
+    iframe.setAttribute('loading', 'lazy');
+    iframe.title = it.name + ' 쿠팡 파트너스 공식 상품 위젯';
+    stage.appendChild(iframe);
+    return stage;
   }
 
   function emptyCopy() {
