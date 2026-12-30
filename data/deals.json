@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-30T12:41:00+09:00",
+  "updated_at": "2026-12-30T12:52:00+09:00",
   "disclosure": "이 페이지는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다. 가격·재고는 시점에 따라 변동될 수 있습니다.",
   "items": [
     {
@@ -23,7 +23,8 @@
       "date": "2026-12-30",
       "image": "assets/products/stepper.webp",
       "url": "https://www.coupang.com/vp/products/9296748314",
-      "affiliate_url": "https://link.coupang.com/a/jTwCN5oLe0"
+      "affiliate_url": "https://link.coupang.com/a/jTw54dgzEy",
+      "widget_url": "https://coupa.ng/cskjwv"
     },
     {
       "id": "tl-factory-hand-warmer-ry-hw5000",
@@ -34,7 +35,8 @@
       "date": "2026-12-30",
       "image": "assets/products/hand-warmer.webp",
       "url": "https://www.coupang.com/vp/products/6130716221",
-      "affiliate_url": "https://link.coupang.com/a/jTwEoCrmOO"
+      "affiliate_url": "https://link.coupang.com/a/jTwEoCrmOO",
+      "widget_url": "https://coupa.ng/cskjB6"
     }
   ]
 }

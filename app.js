@@ -213,16 +213,6 @@
     name.textContent = it.name;
     body.appendChild(name);
 
-    if (it.widget) {
-      // The official widget carries the live photo, price and affiliate link.
-      const hint = document.createElement('p');
-      hint.className = 'widget-hint';
-      hint.textContent = '공식 위젯에서 실시간 가격 확인 · 탭하면 쿠팡으로 이동';
-      body.appendChild(hint);
-      card.appendChild(body);
-      return card;
-    }
-
     if (it.price) {
       const price = document.createElement('p');
       price.className = 'price';
@@ -234,6 +224,17 @@
       note.className = 'note';
       note.textContent = it.note;
       body.appendChild(note);
+    }
+
+    if (it.widget) {
+      // The official widget carries the live photo and affiliate link; the
+      // baseline price above is shown for reference and can change.
+      const hint = document.createElement('p');
+      hint.className = 'widget-hint';
+      hint.textContent = '위젯 탭하면 쿠팡 이동 · 변동 가능';
+      body.appendChild(hint);
+      card.appendChild(body);
+      return card;
     }
 
     if (it.link) {

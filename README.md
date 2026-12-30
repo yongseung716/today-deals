@@ -56,7 +56,7 @@ assets/products/*.webp  상품 썸네일 (자체 제작 일러스트)
 | `items[].image` | | 썸네일 경로 또는 이미지 URL. 사각형 이미지 권장, 비우면 `assets/products/placeholder.webp` |
 | `items[].url` | ✔ | 일반 상품 링크 (쿠팡 상품 페이지 등) |
 | `items[].affiliate_url` | | **쿠팡 파트너스 추적 링크**. 값이 있으면 `url`보다 우선해서 이 링크로 연결됨 |
-| `items[].widget_url` | | **쿠팡 파트너스 공식 위젯 코드의 `src` 주소**(예: `https://coupa.ng/cskiCp`). 값이 있으면 카드 썸네일·가격 대신 공식 위젯(120×240 iframe)을 그대로 보여 줌 |
+| `items[].widget_url` | | **쿠팡 파트너스 공식 위젯 코드의 `src` 주소**(예: `https://coupa.ng/cskiCp`). 값이 있으면 카드 썸네일·`보러 가기` 버튼 대신 공식 위젯(120×240 iframe)을 보여 주고, 제품명 아래에 `price`·`price_note` 기준가를 함께 표시 |
 | `items[].badge` | | 배지 문구를 직접 바꾸고 싶을 때만 (기본: `오늘 특가` / `추천템`) |
 | `items[].id` | | 관리용 식별자 (없어도 됨) |
 
@@ -73,7 +73,7 @@ assets/products/*.webp  상품 썸네일 (자체 제작 일러스트)
 
 쿠팡 파트너스에서 받은 위젯 코드가 `<iframe src="https://coupa.ng/..." width="120" height="240" ...>` 형태라면, `src` 주소만 `widget_url`에 넣으면 됩니다.
 `app.js`가 `120×240` iframe을 공식 코드의 속성(`frameborder`, `scrolling`, `referrerpolicy="unsafe-url"`) 그대로 카드 안에 넣어 보여 줍니다. 위젯 안의 상품 사진·실시간 가격·제휴 추적 링크는 쿠팡이 직접 제공하므로 따로 복사하거나 고치지 않습니다.
-`widget_url`이 있는 카드는 썸네일·가격·`보러 가기` 버튼 대신 위젯과 제품명·배지·안내 문구만 표시합니다.
+`widget_url`이 있는 카드는 썸네일·`보러 가기` 버튼 대신 공식 위젯(상품 사진·실시간 가격·제휴 링크)을 보여 주고, 제품명 아래에 `price`(굵게)와 `price_note`(예: `개당 7,950원 · 12/30 기준`)를 기준가로 함께 표시합니다. 그 아래에는 `위젯 탭하면 쿠팡 이동 · 변동 가능` 안내 문구가 붙습니다.
 
 ### 오늘 특가 올리기
 
