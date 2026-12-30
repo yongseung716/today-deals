@@ -9,6 +9,11 @@
   const listEl = document.getElementById('deal-list');
   const essentialsEl = document.getElementById('essentials');
   const essentialsListEl = document.getElementById('essentials-list');
+  const seasonalEl = document.getElementById('seasonal');
+  const seasonalListEl = document.getElementById('seasonal-list');
+  const seasonalEmojiEl = document.getElementById('seasonal-emoji');
+  const seasonalTitleEl = document.getElementById('seasonal-title-text');
+  const seasonalSubEl = document.getElementById('seasonal-sub');
   const updatedEl = document.getElementById('updated-at');
   const noticeEl = document.querySelector('.notice');
   const tabButtons = Array.from(document.querySelectorAll('.tab[role="tab"]'));
@@ -18,7 +23,7 @@
 
   let listEmptyEl = null;
 
-  const state = { items: [], essentials: [], tab: 'all', loaded: false, query: '' };
+  const state = { items: [], essentials: [], seasonal: [], seasonalEmpty: '', tab: 'all', loaded: false, query: '' };
 
   // Placeholder chips shown while `essentials` is still empty (before widget codes arrive).
   const ESSENTIAL_PLACEHOLDERS = [
@@ -162,6 +167,18 @@
       else essentialsEl.hidden = Boolean(q);
     }
 
+    if (seasonalEl && seasonalListEl) {
+      const cards = Array.from(seasonalListEl.querySelectorAll('.card'));
+      let seaVisible = 0;
+      cards.forEach((card) => {
+        const show = cardMatches(card, q, codeQuery);
+        card.hidden = !show;
+        if (show) seaVisible += 1;
+      });
+      if (cards.length > 0) seasonalEl.hidden = seaVisible === 0;
+      else seasonalEl.hidden = Boolean(q);
+    }
+
     if (jumpEl) jumpEl.hidden = !essentialsEl || essentialsEl.hidden;
   }
 
@@ -176,6 +193,7 @@
     window.setTimeout(() => {
       listEl.classList.add('settled');
       if (essentialsListEl) essentialsListEl.classList.add('settled');
+      if (seasonalListEl) seasonalListEl.classList.add('settled');
     }, 1200);
   }
 
@@ -240,6 +258,7 @@
       listEl.removeAttribute('aria-busy');
       renderList();
       renderEssentials();
+      renderSeasonal();
       applyFilters();
       settleLists();
     } catch (err) {
@@ -259,6 +278,12 @@
     state.essentials = rawEssentials
       .filter((it) => it && typeof it.name === 'string' && it.name.trim())
       .map((it, i) => normalizeEssential(it, i));
+
+    const rawSeasonal = Array.isArray(data && data.seasonal) ? data.seasonal : [];
+    state.seasonal = rawSeasonal
+      .filter((it) => it && typeof it.name === 'string' && it.name.trim())
+      .map((it, i) => normalizeSeasonal(it, i));
+    applySeasonalCopy(data);
 
     const updatedAt = data && typeof data.updated_at === 'string' ? data.updated_at : '';
     updateUpdatedLabel(updatedAt);
@@ -296,6 +321,29 @@
     base.type = 'essential';
     base.badge = typeof it.badge === 'string' && it.badge.trim() ? it.badge.trim() : '생필품';
     return base;
+  }
+
+  function normalizeSeasonal(it, index) {
+    const base = normalizeItem(it, index);
+    base.id = typeof it.id === 'string' && it.id ? it.id : 'seasonal-' + index;
+    base.type = 'seasonal';
+    base.badge = typeof it.badge === 'string' && it.badge.trim() ? it.badge.trim() : '계절템';
+    return base;
+  }
+
+  // Title/subtitle/emoji are data-driven so the section can be re-themed per season.
+  function applySeasonalCopy(data) {
+    const text = (key) => (data && typeof data[key] === 'string' ? data[key].trim() : '');
+    const title = text('seasonal_title');
+    if (seasonalTitleEl && title) seasonalTitleEl.textContent = title;
+    const emoji = text('seasonal_emoji');
+    if (seasonalEmojiEl && emoji) seasonalEmojiEl.textContent = emoji;
+    const sub = text('seasonal_subtitle');
+    if (seasonalSubEl) {
+      if (sub) seasonalSubEl.textContent = sub;
+      seasonalSubEl.hidden = !sub;
+    }
+    state.seasonalEmpty = text('seasonal_empty');
   }
 
   // Official Coupang Partners widget URL (optional). Only http(s) URLs are accepted.
@@ -361,6 +409,29 @@
     essentialsListEl.appendChild(frag);
   }
 
+  /* ---------- Seasonal (계절 상품) ---------- */
+  // Same card component as the main list / essentials; rendered once so search and tab
+  // switches only toggle `hidden` and never rebuild widget iframes.
+  function renderSeasonal() {
+    if (!seasonalEl || !seasonalListEl) return;
+    seasonalEl.hidden = false;
+    seasonalListEl.textContent = '';
+    if (state.seasonal.length === 0) {
+      seasonalListEl.appendChild(renderSeasonalEmpty());
+      return;
+    }
+    const frag = document.createDocumentFragment();
+    state.seasonal.forEach((it, i) => frag.appendChild(renderCard(it, i, { cls: 'card-seasonal', nameTag: 'h3' })));
+    seasonalListEl.appendChild(frag);
+  }
+
+  function renderSeasonalEmpty() {
+    const line = document.createElement('p');
+    line.className = 'seasonal-empty';
+    line.textContent = state.seasonalEmpty || '계절 상품 준비 중이에요';
+    return line;
+  }
+
   function renderEssentialsEmpty() {
     const box = document.createElement('div');
     box.className = 'essentials-empty';
@@ -413,7 +484,7 @@
       const flags = document.createElement('div');
       flags.className = 'flags';
       const badge = document.createElement('span');
-      badge.className = 'badge badge-inline' + (it.type === 'deal' ? ' badge-deal' : '');
+      badge.className = badgeClass(it) + ' badge-inline';
       badge.textContent = it.badge;
       flags.appendChild(badge);
       if (it.code) flags.appendChild(codePill(it.code));
@@ -498,12 +569,18 @@
     thumb.appendChild(img);
 
     const badge = document.createElement('span');
-    badge.className = 'badge' + (it.type === 'deal' ? ' badge-deal' : '');
+    badge.className = badgeClass(it);
     badge.textContent = it.badge;
     thumb.appendChild(badge);
 
     if (it.code) thumb.appendChild(codePill(it.code));
     return thumb;
+  }
+
+  function badgeClass(it) {
+    if (it.type === 'deal') return 'badge badge-deal';
+    if (it.type === 'seasonal') return 'badge badge-seasonal';
+    return 'badge';
   }
 
   function codePill(code) {

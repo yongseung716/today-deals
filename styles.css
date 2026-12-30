@@ -688,6 +688,34 @@ button { font: inherit; }
   white-space: nowrap;
 }
 
+/* ---------- Seasonal (지금 딱 필요한 계절템) ---------- */
+.seasonal-emoji {
+  display: inline-block;
+}
+
+.seasonal-empty {
+  margin: 0;
+  padding: 12px 14px;
+  background: var(--surface);
+  border: 1px dashed #E7DCD0;
+  border-radius: var(--radius);
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: -.01em;
+  text-align: center;
+}
+
+.seasonal-empty[hidden] { display: none; }
+
+.badge-seasonal,
+.badge-seasonal.badge-inline {
+  background: #E4F1FA;
+  color: #2C6B94;
+  box-shadow: none;
+}
+
 /* ---------- Empty / error / loading ---------- */
 .empty,
 .state {
@@ -951,6 +979,7 @@ button { font: inherit; }
   .essentials-chip { padding: 7px 14px 7px 12px; font-size: 13.5px; }
   .essentials-chip-emoji { font-size: 14px; }
   .essentials-note { font-size: 12.5px; }
+  .seasonal-empty { padding: 14px 18px; font-size: 13.5px; }
 }
 
 @media (min-width: 1000px) {
