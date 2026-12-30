@@ -7,11 +7,21 @@
   const TABS = ['all', 'deal', 'recommend'];
 
   const listEl = document.getElementById('deal-list');
+  const essentialsEl = document.getElementById('essentials');
+  const essentialsListEl = document.getElementById('essentials-list');
   const updatedEl = document.getElementById('updated-at');
   const noticeEl = document.querySelector('.notice');
   const tabButtons = Array.from(document.querySelectorAll('.tab[role="tab"]'));
 
-  const state = { items: [], tab: 'all', loaded: false };
+  const state = { items: [], essentials: [], tab: 'all', loaded: false };
+
+  // Placeholder chips shown while `essentials` is still empty (before widget codes arrive).
+  const ESSENTIAL_PLACEHOLDERS = [
+    { emoji: '💧', label: '생수' },
+    { emoji: '🧻', label: '롤화장지' },
+    { emoji: '🧴', label: '캡형 물티슈' },
+    { emoji: '🧺', label: '세탁세제' },
+  ];
 
   const EMPTY_ART =
     '<svg class="empty-art" viewBox="0 0 120 120" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">' +
@@ -109,6 +119,11 @@
       .filter((it) => it && typeof it.name === 'string' && it.name.trim())
       .map((it, i) => normalizeItem(it, i));
 
+    const rawEssentials = Array.isArray(data && data.essentials) ? data.essentials : [];
+    state.essentials = rawEssentials
+      .filter((it) => it && typeof it.name === 'string' && it.name.trim())
+      .map((it, i) => normalizeEssential(it, i));
+
     const updatedAt = data && typeof data.updated_at === 'string' ? data.updated_at : '';
     updateUpdatedLabel(updatedAt);
 
@@ -135,6 +150,14 @@
       link: pickLink(it),
       widget: pickWidget(it),
     };
+  }
+
+  function normalizeEssential(it, index) {
+    const base = normalizeItem(it, index);
+    base.id = typeof it.id === 'string' && it.id ? it.id : 'essential-' + index;
+    base.type = 'essential';
+    base.badge = typeof it.badge === 'string' && it.badge.trim() ? it.badge.trim() : '생필품';
+    return base;
   }
 
   // Official Coupang Partners widget URL (optional). Only http(s) URLs are accepted.
@@ -176,6 +199,11 @@
   }
 
   function renderList() {
+    renderDeals();
+    renderEssentials();
+  }
+
+  function renderDeals() {
     const items = visibleItems();
     listEl.textContent = '';
     if (items.length === 0) {
@@ -187,9 +215,55 @@
     listEl.appendChild(frag);
   }
 
-  function renderCard(it, index) {
+  /* ---------- Essentials (같이 담기 좋은 생필품) ---------- */
+  function renderEssentials() {
+    if (!essentialsEl || !essentialsListEl) return;
+    essentialsEl.hidden = false;
+    essentialsListEl.textContent = '';
+    if (state.essentials.length === 0) {
+      essentialsListEl.appendChild(renderEssentialsEmpty());
+      return;
+    }
+    const frag = document.createDocumentFragment();
+    state.essentials.forEach((it, i) => frag.appendChild(renderCard(it, i, { cls: 'card-essentials', nameTag: 'h3' })));
+    essentialsListEl.appendChild(frag);
+  }
+
+  function renderEssentialsEmpty() {
+    const box = document.createElement('div');
+    box.className = 'essentials-empty';
+
+    const chips = document.createElement('ul');
+    chips.className = 'essentials-chips';
+    chips.setAttribute('aria-label', '곧 채워질 생필품');
+    ESSENTIAL_PLACEHOLDERS.forEach((p) => {
+      const li = document.createElement('li');
+      li.className = 'essentials-chip';
+      const emoji = document.createElement('span');
+      emoji.className = 'essentials-chip-emoji';
+      emoji.setAttribute('aria-hidden', 'true');
+      emoji.textContent = p.emoji;
+      li.appendChild(emoji);
+      li.appendChild(document.createTextNode(p.label));
+      chips.appendChild(li);
+    });
+    box.appendChild(chips);
+
+    const note = document.createElement('p');
+    note.className = 'essentials-note';
+    const status = document.createElement('span');
+    status.className = 'essentials-status';
+    status.textContent = '준비 중';
+    note.appendChild(status);
+    note.appendChild(document.createTextNode('자주 떨어지는 생필품 베스트 4종을 곧 채워 둘게요'));
+    box.appendChild(note);
+    return box;
+  }
+
+  function renderCard(it, index, opts) {
+    const options = opts || {};
     const card = document.createElement('article');
-    card.className = 'card' + (it.widget ? ' card-widget' : '');
+    card.className = 'card' + (it.widget ? ' card-widget' : '') + (options.cls ? ' ' + options.cls : '');
     card.dataset.type = it.type;
     card.dataset.id = it.id;
     card.style.setProperty('--i', String(Math.min(index, 8)));
@@ -208,7 +282,7 @@
       body.appendChild(badge);
     }
 
-    const name = document.createElement('h2');
+    const name = document.createElement(options.nameTag || 'h2');
     name.className = 'name';
     name.textContent = it.name;
     body.appendChild(name);

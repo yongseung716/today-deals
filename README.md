@@ -10,7 +10,7 @@ Threads [@lys98793](https://www.threads.net/@lys98793) 프로필 링크용 **모
 ## 폴더 구조
 
 ```
-index.html              페이지 뼈대 (헤더 · 고지 배너 · 탭 · 목록 · 푸터)
+index.html              페이지 뼈대 (헤더 · 고지 배너 · 탭 · 목록 · 생필품 섹션 · 푸터)
 styles.css              디자인 (모바일 우선 → 태블릿/데스크톱 반응형)
 app.js                  data/deals.json을 불러와 카드 렌더링 · 탭 전환
 data/deals.json         ★ 상품 데이터 (여기만 고치면 페이지가 바뀝니다)
@@ -25,8 +25,9 @@ assets/products/*.webp  상품 썸네일 (자체 제작 일러스트)
 
 ```json
 {
-  "updated_at": "2026-12-30T12:35:00+09:00",
+  "updated_at": "2026-12-30T13:00:00+09:00",
   "disclosure": "이 페이지는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다. 가격·재고는 시점에 따라 변동될 수 있습니다.",
+  "essentials": [],
   "items": [
     {
       "id": "leorex-balaclava-2p",
@@ -74,6 +75,29 @@ assets/products/*.webp  상품 썸네일 (자체 제작 일러스트)
 쿠팡 파트너스에서 받은 위젯 코드가 `<iframe src="https://coupa.ng/..." width="120" height="240" ...>` 형태라면, `src` 주소만 `widget_url`에 넣으면 됩니다.
 `app.js`가 `120×240` iframe을 공식 코드의 속성(`frameborder`, `scrolling`, `referrerpolicy="unsafe-url"`) 그대로 카드 안에 넣어 보여 줍니다. 위젯 안의 상품 사진·실시간 가격·제휴 추적 링크는 쿠팡이 직접 제공하므로 따로 복사하거나 고치지 않습니다.
 `widget_url`이 있는 카드는 썸네일·`보러 가기` 버튼 대신 공식 위젯(상품 사진·실시간 가격·제휴 링크)을 보여 주고, 제품명 아래에 `price`(굵게)와 `price_note`(예: `개당 7,950원 · 12/30 기준`)를 기준가로 함께 표시합니다. 그 아래에는 `위젯 탭하면 쿠팡 이동 · 변동 가능` 안내 문구가 붙습니다.
+
+### 같이 담기 좋은 생필품 (`essentials`) 넣기
+
+메인 목록 아래에는 `전체` / `오늘 특가` / `추천템` 어느 탭에서든 **`🛒 같이 담기 좋은 생필품`** 섹션이 붙습니다.
+`data/deals.json` 최상위 `essentials` 배열에 항목을 넣으면 메인 카드와 같은 스타일(모바일 1열 · PC 2열 → 4열 그리드)로 렌더링되고, 배열이 비어 있으면 4개의 예정 칩(`생수` · `롤화장지` · `캡형 물티슈` · `세탁세제`)과 `준비 중` 안내만 작게 보입니다.
+
+```json
+"essentials": [
+  {
+    "name": "탐사수 무라벨 2L 12개",
+    "price": "6,590원",
+    "price_note": "2L×12 · 12/30 기준",
+    "url": "https://www.coupang.com/vp/products/...",
+    "affiliate_url": "https://link.coupang.com/a/...",
+    "widget_url": "https://coupa.ng/...",
+    "image": "assets/products/water.webp"
+  }
+]
+```
+
+- 필드 구성은 `items[]`와 같습니다(`name` 필수, 나머지 선택). `widget_url`이 있으면 공식 위젯(120×240 iframe) 카드로, 없으면 썸네일 + `보러 가기` 카드로 보입니다.
+- 생필품 카드의 배지는 기본 `생필품`이며, `badge`로 바꿀 수 있습니다.
+- 쿠팡 파트너스 위젯 `<iframe>` 코드를 받으면 `src` 주소를 해당 항목의 `widget_url`에 넣기만 하면 됩니다.
 
 ### 오늘 특가 올리기
 

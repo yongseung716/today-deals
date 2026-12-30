@@ -424,6 +424,129 @@ button { font: inherit; }
   color: var(--muted);
 }
 
+/* ---------- Essentials (같이 담기 좋은 생필품) ---------- */
+.essentials {
+  position: relative;
+  margin-top: 30px;
+  padding-top: 24px;
+}
+
+.essentials[hidden] { display: none; }
+
+.essentials::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, rgba(237, 229, 220, 0), var(--line) 10%, var(--line) 90%, rgba(237, 229, 220, 0));
+}
+
+.essentials-head {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+  margin-bottom: 12px;
+}
+
+.essentials-title {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 800;
+  line-height: 1.3;
+  letter-spacing: -.02em;
+  color: var(--ink);
+}
+
+.essentials-sub {
+  margin: 0;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: -.005em;
+  color: var(--muted);
+}
+
+.essentials-list {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+}
+
+.essentials-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 16px 14px 15px;
+  background: var(--surface);
+  border: 1px dashed #E7DCD0;
+  border-radius: var(--radius);
+  text-align: center;
+}
+
+.essentials-chips {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  width: 100%;
+  max-width: 300px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.essentials-chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 7px 10px;
+  border-radius: 999px;
+  background: #FBF3EC;
+  border: 1px solid #F3E4D8;
+  color: var(--ink-soft);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: -.01em;
+  line-height: 1.25;
+  white-space: nowrap;
+}
+
+.essentials-chip-emoji {
+  font-size: 13px;
+  line-height: 1;
+}
+
+.essentials-note {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 4px 7px;
+  margin: 0;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.45;
+  letter-spacing: -.01em;
+  color: var(--muted);
+}
+
+.essentials-status {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--coral-soft);
+  color: var(--coral-strong);
+  font-size: 10.5px;
+  font-weight: 800;
+  line-height: 1.5;
+  letter-spacing: -.01em;
+  white-space: nowrap;
+}
+
 /* ---------- Empty / error / loading ---------- */
 .empty,
 .state {
@@ -658,6 +781,26 @@ button { font: inherit; }
   .sk-body { padding: 0 16px; width: 100%; flex: 1 1 auto; }
   .sk-line { min-height: 12px; }
   .sk-btn { height: 44px; margin-top: 8px; }
+
+  .essentials { margin-top: 36px; padding-top: 28px; }
+  .essentials-head { margin-bottom: 14px; }
+  .essentials-title { font-size: 19px; }
+  .essentials-sub { font-size: 12.5px; }
+  .essentials-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+  }
+  .essentials-empty { padding: 22px 20px 20px; gap: 12px; }
+  .essentials-chips {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    width: auto;
+    max-width: none;
+  }
+  .essentials-chip { padding: 7px 14px 7px 12px; font-size: 13.5px; }
+  .essentials-chip-emoji { font-size: 14px; }
+  .essentials-note { font-size: 12.5px; }
 }
 
 @media (min-width: 1000px) {
@@ -669,6 +812,9 @@ button { font: inherit; }
   }
   .card-body { padding: 16px 18px 18px; }
   .name { font-size: 16.5px; }
+  .essentials { margin-top: 40px; padding-top: 30px; }
+  .essentials-list { grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 18px; }
+  .essentials-empty { padding: 24px 20px 22px; }
 }
 
 @media (max-width: 359px) {
