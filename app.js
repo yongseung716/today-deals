@@ -14,6 +14,11 @@
   const seasonalEmojiEl = document.getElementById('seasonal-emoji');
   const seasonalTitleEl = document.getElementById('seasonal-title-text');
   const seasonalSubEl = document.getElementById('seasonal-sub');
+  const techEl = document.getElementById('tech');
+  const techListEl = document.getElementById('tech-list');
+  const techEmojiEl = document.getElementById('tech-emoji');
+  const techTitleEl = document.getElementById('tech-title-text');
+  const techSubEl = document.getElementById('tech-sub');
   const updatedEl = document.getElementById('updated-at');
   const noticeEl = document.querySelector('.notice');
   const tabButtons = Array.from(document.querySelectorAll('.tab[role="tab"]'));
@@ -23,7 +28,7 @@
 
   let listEmptyEl = null;
 
-  const state = { items: [], essentials: [], seasonal: [], seasonalEmpty: '', tab: 'all', loaded: false, query: '' };
+  const state = { items: [], essentials: [], seasonal: [], seasonalEmpty: '', tech: [], techEmpty: '', tab: 'all', loaded: false, query: '' };
 
   // Placeholder chips shown while `essentials` is still empty (before widget codes arrive).
   const ESSENTIAL_PLACEHOLDERS = [
@@ -179,6 +184,18 @@
       else seasonalEl.hidden = Boolean(q);
     }
 
+    if (techEl && techListEl) {
+      const cards = Array.from(techListEl.querySelectorAll('.card'));
+      let techVisible = 0;
+      cards.forEach((card) => {
+        const show = cardMatches(card, q, codeQuery);
+        card.hidden = !show;
+        if (show) techVisible += 1;
+      });
+      if (cards.length > 0) techEl.hidden = techVisible === 0;
+      else techEl.hidden = Boolean(q);
+    }
+
     if (jumpEl) jumpEl.hidden = !essentialsEl || essentialsEl.hidden;
   }
 
@@ -194,6 +211,7 @@
       listEl.classList.add('settled');
       if (essentialsListEl) essentialsListEl.classList.add('settled');
       if (seasonalListEl) seasonalListEl.classList.add('settled');
+      if (techListEl) techListEl.classList.add('settled');
     }, 1200);
   }
 
@@ -259,6 +277,7 @@
       renderList();
       renderEssentials();
       renderSeasonal();
+      renderTech();
       applyFilters();
       settleLists();
     } catch (err) {
@@ -284,6 +303,12 @@
       .filter((it) => it && typeof it.name === 'string' && it.name.trim())
       .map((it, i) => normalizeSeasonal(it, i));
     applySeasonalCopy(data);
+
+    const rawTech = Array.isArray(data && data.tech) ? data.tech : [];
+    state.tech = rawTech
+      .filter((it) => it && typeof it.name === 'string' && it.name.trim())
+      .map((it, i) => normalizeTech(it, i));
+    applyTechCopy(data);
 
     const updatedAt = data && typeof data.updated_at === 'string' ? data.updated_at : '';
     updateUpdatedLabel(updatedAt);
@@ -331,6 +356,14 @@
     return base;
   }
 
+  function normalizeTech(it, index) {
+    const base = normalizeItem(it, index);
+    base.id = typeof it.id === 'string' && it.id ? it.id : 'tech-' + index;
+    base.type = 'tech';
+    base.badge = typeof it.badge === 'string' && it.badge.trim() ? it.badge.trim() : '가전·IT';
+    return base;
+  }
+
   // Title/subtitle/emoji are data-driven so the section can be re-themed per season.
   function applySeasonalCopy(data) {
     const text = (key) => (data && typeof data[key] === 'string' ? data[key].trim() : '');
@@ -344,6 +377,21 @@
       seasonalSubEl.hidden = !sub;
     }
     state.seasonalEmpty = text('seasonal_empty');
+  }
+
+  // Title/subtitle/emoji for the electronics/IT section are data-driven too.
+  function applyTechCopy(data) {
+    const text = (key) => (data && typeof data[key] === 'string' ? data[key].trim() : '');
+    const title = text('tech_title');
+    if (techTitleEl && title) techTitleEl.textContent = title;
+    const emoji = text('tech_emoji');
+    if (techEmojiEl && emoji) techEmojiEl.textContent = emoji;
+    const sub = text('tech_subtitle');
+    if (techSubEl) {
+      if (sub) techSubEl.textContent = sub;
+      techSubEl.hidden = !sub;
+    }
+    state.techEmpty = text('tech_empty');
   }
 
   // Official Coupang Partners widget URL (optional). Only http(s) URLs are accepted.
@@ -429,6 +477,29 @@
     const line = document.createElement('p');
     line.className = 'seasonal-empty';
     line.textContent = state.seasonalEmpty || '계절 상품 준비 중이에요';
+    return line;
+  }
+
+  /* ---------- Tech (가전·IT 특가) ---------- */
+  // Same card component as seasonal; rendered once so search/tab switches only toggle
+  // `hidden` and never rebuild widget iframes.
+  function renderTech() {
+    if (!techEl || !techListEl) return;
+    techEl.hidden = false;
+    techListEl.textContent = '';
+    if (state.tech.length === 0) {
+      techListEl.appendChild(renderTechEmpty());
+      return;
+    }
+    const frag = document.createDocumentFragment();
+    state.tech.forEach((it, i) => frag.appendChild(renderCard(it, i, { cls: 'card-tech', nameTag: 'h3' })));
+    techListEl.appendChild(frag);
+  }
+
+  function renderTechEmpty() {
+    const line = document.createElement('p');
+    line.className = 'seasonal-empty tech-empty';
+    line.textContent = state.techEmpty || '가전·IT 특가 준비 중이에요';
     return line;
   }
 
@@ -580,6 +651,7 @@
   function badgeClass(it) {
     if (it.type === 'deal') return 'badge badge-deal';
     if (it.type === 'seasonal') return 'badge badge-seasonal';
+    if (it.type === 'tech') return 'badge badge-tech';
     return 'badge';
   }
 

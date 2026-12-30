@@ -716,6 +716,18 @@ button { font: inherit; }
   box-shadow: none;
 }
 
+/* ---------- Tech (가전·IT 특가) ---------- */
+.tech-empty {
+  margin: 0;
+}
+
+.badge-tech,
+.badge-tech.badge-inline {
+  background: #ECEAFB;
+  color: #5146A6;
+  box-shadow: none;
+}
+
 /* ---------- Empty / error / loading ---------- */
 .empty,
 .state {
@@ -980,6 +992,7 @@ button { font: inherit; }
   .essentials-chip-emoji { font-size: 14px; }
   .essentials-note { font-size: 12.5px; }
   .seasonal-empty { padding: 14px 18px; font-size: 13.5px; }
+  .tech-empty { padding: 14px 18px; font-size: 13.5px; }
 }
 
 @media (min-width: 1000px) {

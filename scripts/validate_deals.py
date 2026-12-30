@@ -2,13 +2,14 @@
 """data/deals.json 검증 스크립트 (표준 라이브러리만 사용).
 
 확인 규칙
-  1. id  — items + essentials + seasonal 전체에서 고유해야 함
+  1. id  — items + essentials + seasonal + tech 전체에서 고유해야 함
   2. code — 3자리 문자열("001"~"999"), 전체에서 고유해야 함
   3. 수익 링크 — 항목마다 official 위젯(coupa.ng/...) 또는 추적 링크(link.coupang.com/a/...) 중
      하나 이상을 가져야 하고, affiliate_url·widget_url 에는 상품 직링크(coupang.com/vp/products)나
      MyCoupang 등 다른 주소가 들어가면 안 됨
   4. name·price 필수
-  5. seasonal / seasonal_title · seasonal_subtitle · seasonal_emoji · seasonal_empty 타입 확인
+  5. seasonal / tech / seasonal_title · seasonal_subtitle · seasonal_emoji · seasonal_empty
+     (and tech_title · tech_subtitle · tech_emoji · tech_empty) 타입 확인
 
 사용법:  python3 scripts/validate_deals.py [data/deals.json 경로]
 종료 코드 0 = 통과, 1 = 실패
@@ -33,11 +34,15 @@ def validate(path: Path):
     items = data.get("items", [])
     essentials = data.get("essentials", [])
     seasonal = data.get("seasonal", [])
+    tech = data.get("tech", [])
 
     if not isinstance(items, list) or not isinstance(essentials, list) or not isinstance(seasonal, list):
         return ["items / essentials / seasonal must be arrays"], []
+    if not isinstance(tech, list):
+        return ["tech must be an array"], []
 
-    for key in ("seasonal_title", "seasonal_subtitle", "seasonal_emoji", "seasonal_empty"):
+    for key in ("seasonal_title", "seasonal_subtitle", "seasonal_emoji", "seasonal_empty",
+                "tech_title", "tech_subtitle", "tech_emoji", "tech_empty"):
         if key in data and not isinstance(data[key], str):
             errors.append(f"{key} must be a string")
 
@@ -45,6 +50,7 @@ def validate(path: Path):
         [("items", it) for it in items]
         + [("essentials", it) for it in essentials]
         + [("seasonal", it) for it in seasonal]
+        + [("tech", it) for it in tech]
     )
     seen_ids, seen_codes = {}, {}
     table = []

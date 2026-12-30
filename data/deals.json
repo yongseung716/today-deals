@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-31T07:40:00+09:00",
+  "updated_at": "2026-12-31T08:02:00+09:00",
   "disclosure": "이 페이지는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다. 가격·재고는 시점에 따라 변동될 수 있습니다.",
   "seasonal_title": "지금 딱 필요한 계절템",
   "seasonal_subtitle": "한파·겨울 필수템 모음",
@@ -38,8 +38,68 @@
       "url": "https://www.coupang.com/vp/products/324788226?itemId=3801974770",
       "affiliate_url": "https://link.coupang.com/a/jUPQW9bKJU",
       "widget_url": "https://coupa.ng/cslB3u"
+    },
+    {
+      "id": "haruon-stick-hotpack-50g-10x2",
+      "code": "016",
+      "name": "하루온 붙이는 핫팩 50g, 10개입, 2개",
+      "price": "7,980원",
+      "price_note": "50g×10매×2개(총 20매) · 로켓배송 · 2026-12-31 기준 · 변동 가능",
+      "image": "https://thumbnail.coupangcdn.com/thumbnails/remote/212x212ex/image/retail/images/2903476371618-464efe5b-95fc-4652-89b6-138bd700732e.jpg",
+      "url": "https://www.coupang.com/vp/products/8391768862?itemId=5160774",
+      "affiliate_url": "https://link.coupang.com/a/jUQ2lAfRSu",
+      "widget_url": "https://coupa.ng/cslCzn"
+    },
+    {
+      "id": "atex-silicone-weatherstrip-tape-45mm-5m",
+      "code": "017",
+      "name": "주식회사아텍스 실리콘 외풍차단 틈새차단 문풍지 테이프 반투명 45mm x 5m, 1개",
+      "price": "3,000원",
+      "price_note": "반투명 45mm×5m · 로켓배송 · 2026-12-31 기준 · 변동 가능",
+      "image": "https://thumbnail.coupangcdn.com/thumbnails/remote/212x212ex/image/retail/images/2026/01/05/17/9/a83e3cab-0bfb-4c6c-b5e2-b0c80cfc4eee.jpg",
+      "url": "https://www.coupang.com/vp/products/9287063502?itemId=27501525383",
+      "affiliate_url": "https://link.coupang.com/a/jUQ5QZQ6Me",
+      "widget_url": "https://coupa.ng/cslCAK"
+    },
+    {
+      "id": "velti-mens-winter-gloves-touch",
+      "code": "019",
+      "name": "벨티 남성 방한장갑 겨울 오토바이 스마트폰 터치",
+      "price": "7,900원",
+      "price_note": "무료배송(로켓배송 아님) · 2026-12-31 기준 · 변동 가능",
+      "image": "https://thumbnail.coupangcdn.com/thumbnails/remote/212x212ex/image/vendor_inventory/b514/566399e997e808c9dc59302bbfcdd9688879d5df4024c295afdada0d0eef.jpg",
+      "url": "https://www.coupang.com/vp/products/9807695785?itemId=29371013970",
+      "affiliate_url": "https://link.coupang.com/a/jURc9F5bRk",
+      "widget_url": "https://coupa.ng/cslCC4"
+    },
+    {
+      "id": "easyview-plus-anti-fog-cloth-gray",
+      "code": "020",
+      "name": "이지뷰 플러스 김서림방지 극세사 안경닦이, 회색, 1개",
+      "price": "7,900원",
+      "price_note": "회색 1개 · 로켓배송 · 2026-12-31 기준 · 변동 가능",
+      "image": "https://thumbnail.coupangcdn.com/thumbnails/remote/212x212ex/image/vendor_inventory/e3be/8907d90034ca2ff883892481696e367c805f7a5a911d9bfc7f1dfc59c662.jpg",
+      "url": "https://www.coupang.com/vp/products/6439592471?itemId=11178639348",
+      "affiliate_url": "https://link.coupang.com/a/jURgsOipB6",
+      "widget_url": "https://coupa.ng/cslCD6"
+    },
+    {
+      "id": "homeplanet-ptc-tower-heater-dq2133r-black",
+      "code": "021",
+      "name": "홈플래닛 PTC 타워 리모컨 온풍기, DQ2133R, 블랙",
+      "price": "34,990원",
+      "price_note": "DQ2133R 블랙 · 로켓배송 · 참고가 39,990원 → 34,990원 · 2026-12-31 기준 · 변동 가능",
+      "image": "https://thumbnail.coupangcdn.com/thumbnails/remote/212x212ex/image/retail/images/1680290252897505-a6f78dbb-dfd0-4596-9d74-1cf1139dc2a1.jpg",
+      "url": "https://www.coupang.com/vp/products/6073583477?itemId=16021927343",
+      "affiliate_url": "https://link.coupang.com/a/jURjaxwGXI",
+      "widget_url": "https://coupa.ng/cslCE4"
     }
   ],
+  "tech_title": "가전·IT 특가",
+  "tech_subtitle": "단가 큰 인기 가전·디지털 모음",
+  "tech_emoji": "💻",
+  "tech_empty": "가전·IT 특가 준비 중이에요",
+  "tech": [],
   "essentials": [
     {
       "id": "tamsa-saemmul-2l-12",
