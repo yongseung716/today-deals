@@ -12,8 +12,13 @@
   const updatedEl = document.getElementById('updated-at');
   const noticeEl = document.querySelector('.notice');
   const tabButtons = Array.from(document.querySelectorAll('.tab[role="tab"]'));
+  const searchInputEl = document.getElementById('search-input');
+  const searchClearEl = document.getElementById('search-clear');
+  const jumpEl = document.getElementById('essentials-jump');
 
-  const state = { items: [], essentials: [], tab: 'all', loaded: false };
+  let listEmptyEl = null;
+
+  const state = { items: [], essentials: [], tab: 'all', loaded: false, query: '' };
 
   // Placeholder chips shown while `essentials` is still empty (before widget codes arrive).
   const ESSENTIAL_PLACEHOLDERS = [
@@ -43,7 +48,135 @@
     state.tab = readTabFromHash();
     syncTabs();
     bindTabs();
+    bindSearch();
     loadDeals();
+  }
+
+  /* ---------- Search (number or keyword) ---------- */
+  function bindSearch() {
+    if (!searchInputEl) return;
+    searchInputEl.addEventListener('input', () => {
+      state.query = searchInputEl.value;
+      syncClear();
+      applyFilters();
+    });
+    searchInputEl.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && searchInputEl.value) {
+        e.preventDefault();
+        clearSearch();
+      }
+    });
+    if (searchClearEl) {
+      searchClearEl.addEventListener('click', clearSearch);
+    }
+    if (jumpEl) {
+      jumpEl.addEventListener('click', (e) => {
+        e.preventDefault();
+        if (!essentialsEl || essentialsEl.hidden) return;
+        essentialsEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        const heading = essentialsEl.querySelector('.essentials-title');
+        if (heading) {
+          heading.setAttribute('tabindex', '-1');
+          heading.focus({ preventScroll: true });
+        }
+      });
+    }
+  }
+
+  function clearSearch() {
+    if (!searchInputEl) return;
+    searchInputEl.value = '';
+    state.query = '';
+    syncClear();
+    applyFilters();
+    searchInputEl.focus();
+  }
+
+  function syncClear() {
+    if (searchClearEl) searchClearEl.hidden = !searchInputEl.value;
+  }
+
+  // "1", "001" and "#001" all normalize to "001" (3-digit card code).
+  function normalizeCodeQuery(raw) {
+    const s = String(raw || '').replace(/^#+/, '').trim();
+    return /^\d{1,3}$/.test(s) ? s.padStart(3, '0') : null;
+  }
+
+  function normalizeCode(code) {
+    if (typeof code === 'number' && isFinite(code)) code = String(code);
+    if (typeof code !== 'string') return '';
+    const s = code.trim();
+    return /^\d{1,3}$/.test(s) ? s.padStart(3, '0') : s;
+  }
+
+  function buildSearchText(it) {
+    const tags = Array.isArray(it.tags) ? it.tags.join(' ') : (typeof it.tags === 'string' ? it.tags : '');
+    return [it.name, it.title, it.category, tags]
+      .filter((v) => typeof v === 'string' && v.trim())
+      .join(' ')
+      .toLowerCase();
+  }
+
+  function cardMatches(card, q, codeQuery) {
+    if (!q) return true;
+    if (codeQuery !== null && card.dataset.code === codeQuery) return true;
+    return (card.dataset.search || '').indexOf(q) !== -1;
+  }
+
+  // Filtering only toggles the hidden attribute on existing card nodes, so
+  // Coupang widget iframes are never removed or re-requested.
+  function applyFilters() {
+    if (!state.loaded) return;
+    const q = state.query.trim().toLowerCase();
+    const codeQuery = normalizeCodeQuery(q);
+
+    let visible = 0;
+    Array.from(listEl.querySelectorAll('.card')).forEach((card) => {
+      const inTab = state.tab === 'all' || card.dataset.type === state.tab;
+      const show = inTab && cardMatches(card, q, codeQuery);
+      card.hidden = !show;
+      if (show) visible += 1;
+    });
+
+    if (listEmptyEl) {
+      if (visible === 0) {
+        const copy = q
+          ? { title: '검색 결과가 없어요', sub: '다른 번호나 상품명으로 찾아보세요.' }
+          : emptyCopy();
+        setEmptyCopy(listEmptyEl, copy.title, copy.sub);
+        listEmptyEl.hidden = false;
+      } else {
+        listEmptyEl.hidden = true;
+      }
+    }
+
+    if (essentialsEl && essentialsListEl) {
+      const cards = Array.from(essentialsListEl.querySelectorAll('.card'));
+      let essVisible = 0;
+      cards.forEach((card) => {
+        const show = cardMatches(card, q, codeQuery);
+        card.hidden = !show;
+        if (show) essVisible += 1;
+      });
+      if (cards.length > 0) essentialsEl.hidden = essVisible === 0;
+      else essentialsEl.hidden = Boolean(q);
+    }
+
+    if (jumpEl) jumpEl.hidden = !essentialsEl || essentialsEl.hidden;
+  }
+
+  function setEmptyCopy(el, title, sub) {
+    const t = el.querySelector('.empty-title');
+    const s = el.querySelector('.empty-sub');
+    if (t) t.textContent = title;
+    if (s) s.textContent = sub;
+  }
+
+  function settleLists() {
+    window.setTimeout(() => {
+      listEl.classList.add('settled');
+      if (essentialsListEl) essentialsListEl.classList.add('settled');
+    }, 1200);
   }
 
   /* ---------- Tabs ---------- */
@@ -72,7 +205,7 @@
       if (t !== state.tab) {
         state.tab = t;
         syncTabs();
-        if (state.loaded) renderList();
+        if (state.loaded) applyFilters();
       }
     });
   }
@@ -83,7 +216,7 @@
     syncTabs();
     const base = location.pathname + location.search;
     history.replaceState(null, '', tab === 'all' ? base : base + '#' + tab);
-    if (state.loaded) renderList();
+    if (state.loaded) applyFilters();
   }
 
   function syncTabs() {
@@ -107,6 +240,8 @@
       listEl.removeAttribute('aria-busy');
       renderList();
       renderEssentials();
+      applyFilters();
+      settleLists();
     } catch (err) {
       console.warn('deals load failed:', err);
       listEl.removeAttribute('aria-busy');
@@ -140,6 +275,8 @@
       : (typeof it.price === 'string' ? it.price.trim() : '');
     return {
       id: typeof it.id === 'string' && it.id ? it.id : 'item-' + index,
+      code: normalizeCode(it.code),
+      search: buildSearchText(it),
       type,
       name: it.name.trim(),
       price,
@@ -200,14 +337,12 @@
   }
 
   function renderList() {
-    const items = visibleItems();
     listEl.textContent = '';
-    if (items.length === 0) {
-      listEl.appendChild(emptyState());
-      return;
-    }
     const frag = document.createDocumentFragment();
-    items.forEach((it, i) => frag.appendChild(renderCard(it, i)));
+    state.items.forEach((it, i) => frag.appendChild(renderCard(it, i)));
+    listEmptyEl = emptyState();
+    listEmptyEl.hidden = true;
+    frag.appendChild(listEmptyEl);
     listEl.appendChild(frag);
   }
 
@@ -263,6 +398,8 @@
     card.className = 'card' + (it.widget ? ' card-widget' : '') + (options.cls ? ' ' + options.cls : '');
     card.dataset.type = it.type;
     card.dataset.id = it.id;
+    card.dataset.code = it.code || '';
+    card.dataset.search = it.search || (it.name || '').toLowerCase();
     card.style.setProperty('--i', String(Math.min(index, 8)));
 
     card.appendChild(it.widget ? renderWidget(it) : renderThumb(it));
@@ -273,10 +410,14 @@
 
     if (it.widget) {
       // No thumbnail overlay on widget cards, so the badge sits inline above the name.
+      const flags = document.createElement('div');
+      flags.className = 'flags';
       const badge = document.createElement('span');
       badge.className = 'badge badge-inline' + (it.type === 'deal' ? ' badge-deal' : '');
       badge.textContent = it.badge;
-      body.appendChild(badge);
+      flags.appendChild(badge);
+      if (it.code) flags.appendChild(codePill(it.code));
+      body.appendChild(flags);
     }
 
     const name = document.createElement(options.nameTag || 'h2');
@@ -360,7 +501,17 @@
     badge.className = 'badge' + (it.type === 'deal' ? ' badge-deal' : '');
     badge.textContent = it.badge;
     thumb.appendChild(badge);
+
+    if (it.code) thumb.appendChild(codePill(it.code));
     return thumb;
+  }
+
+  function codePill(code) {
+    const pill = document.createElement('span');
+    pill.className = 'code-pill';
+    pill.textContent = '#' + code;
+    pill.setAttribute('aria-label', '상품 번호 ' + code + '번');
+    return pill;
   }
 
   function renderWidget(it) {

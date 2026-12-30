@@ -1,9 +1,10 @@
 {
-  "updated_at": "2026-12-31T05:16:42+09:00",
+  "updated_at": "2026-12-31T06:32:00+09:00",
   "disclosure": "이 페이지는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다. 가격·재고는 시점에 따라 변동될 수 있습니다.",
   "essentials": [
     {
       "id": "tamsa-saemmul-2l-12",
+      "code": "006",
       "name": "탐사 샘물, 2L, 12개",
       "price": "5,990원",
       "price_note": "100ml당 25원 · 2026-12-30 기준",
@@ -14,6 +15,7 @@
     },
     {
       "id": "comet-roll-tissue-30m-30",
+      "code": "007",
       "name": "코멧 순백 3겹 라벤더 바닐라 롤화장지, 30m, 30개입, 1개",
       "price": "11,990원",
       "price_note": "10m당 133원 · 2026-12-30 기준",
@@ -24,6 +26,7 @@
     },
     {
       "id": "tamsa-wipes-100x10",
+      "code": "008",
       "name": "탐사 클래식 물티슈 캡형, 100매, 10개",
       "price": "7,890원",
       "price_note": "장당 약 7.9원 · 2026-12-30 기준",
@@ -34,6 +37,7 @@
     },
     {
       "id": "liquid-detergent-2.5l-4",
+      "code": "009",
       "name": "리퀴드 실내건조 중성 세탁 액체세제, 4개, 2.5L",
       "price": "7,940원",
       "price_note": "100ml당 79원 · 2026-12-30 기준",
@@ -41,11 +45,71 @@
       "url": "https://www.coupang.com/vp/products/9116096390?itemId=26812913660",
       "affiliate_url": "https://link.coupang.com/a/jTyksFC6tU",
       "widget_url": "https://coupa.ng/cskmvp"
+    },
+    {
+      "id": "kleenex-ansim-kitchen-towel-140x4",
+      "code": "010",
+      "name": "크리넥스 안심 3겹 키친타올, 140매, 4개",
+      "price": "6,860원",
+      "price_note": "10매당 123원 · 2026-12-31 기준",
+      "image": "https://thumbnail13.coupangcdn.com/thumbnails/remote/212x212ex/image/retail/images/212202820595125-a3283e0c-7c03-4898-b6ae-731fc724862a.png",
+      "url": "https://www.coupang.com/vp/products/7134558328?itemId=20247515510",
+      "affiliate_url": "https://link.coupang.com/a/jUKqnOlCHk",
+      "widget_url": "https://coupa.ng/cslzS6"
+    },
+    {
+      "id": "pongpong-orange-oil-dish-soap-refill-1-2l-2",
+      "code": "011",
+      "name": "퐁퐁 천연 오렌지 오일 담은 친환경 주방세제 코코넛 오일 유래 세정 성분 함유 리필, 1.2L, 2개",
+      "price": "4,800원",
+      "price_note": "100ml당 200원 · 1.2L×2개 · 2026-12-31 기준",
+      "image": "https://t1a.coupangcdn.com/thumbnails/remote/212x212ex/image/retail/images/893167351208991-bf9f9040-744c-4d1f-9857-42655a2469e3.jpg",
+      "url": "https://www.coupang.com/vp/products/6718538845?itemId=21293587971",
+      "affiliate_url": "https://link.coupang.com/a/jUKumIN2ho",
+      "widget_url": "https://coupa.ng/cslzT5"
+    },
+    {
+      "id": "jeju-samdasoo-green-unlabeled-2l-6",
+      "code": "012",
+      "name": "제주삼다수 그린 무라벨, 2L, 6개",
+      "price": "6,450원",
+      "price_note": "100ml당 54원 · 2026-12-31 기준",
+      "image": "https://t3c.coupangcdn.com/thumbnails/remote/212x212ex/image/retail/images/71396698621347-6ec50130-40d6-4d15-b9be-f5d67c513650.jpg",
+      "url": "https://www.coupang.com/vp/products/9725928327?itemId=29105043162",
+      "affiliate_url": "https://link.coupang.com/a/jUKxJPCoKa",
+      "widget_url": "https://coupa.ng/cslzUN"
     }
   ],
   "items": [
     {
+      "id": "dahyang-smoked-duck-600g-2",
+      "code": "001",
+      "type": "deal",
+      "name": "다향 훈제오리, 600g, 2개",
+      "price": "15,580원",
+      "price_note": "100g당 1,298원 · 3주 평균 20,738원 대비 약 25% ↓ · 역대 최저 · 2026-12-31 기준 · 변동 가능",
+      "date": "2026-12-31",
+      "image": "https://thumbnail14.coupangcdn.com/thumbnails/remote/212x212ex/image/retail/images/67140399673212-1791da47-dc36-4dc3-9d84-c4c3ff7aba17.jpg",
+      "url": "https://www.coupang.com/vp/products/8830227272?itemId=21121047117",
+      "affiliate_url": "https://link.coupang.com/a/jUKbS2DPP2",
+      "widget_url": "https://coupa.ng/cslzQq"
+    },
+    {
+      "id": "kkokkalcorn-truffle-bacon-67g-4",
+      "code": "002",
+      "type": "deal",
+      "name": "꼬깔콘 트러플베이컨맛, 67g, 4개",
+      "price": "3,500원",
+      "price_note": "개당 875원 · 와우회원가(일반 5,000원) · 평소 6,700~7,559원 대비 약 반값 · 2026-12-31 기준 · 변동 가능",
+      "date": "2026-12-31",
+      "image": "https://thumbnail6.coupangcdn.com/thumbnails/remote/212x212ex/image/retail/images/c8d027d5-b2c7-459f-bd40-098c16798e448584773297155674699.jpg",
+      "url": "https://www.coupang.com/vp/products/9837625966?itemId=29490317385",
+      "affiliate_url": "https://link.coupang.com/a/jUKehwzJdc",
+      "widget_url": "https://coupa.ng/cslzQL"
+    },
+    {
       "id": "leorex-balaclava-2p",
+      "code": "003",
       "type": "recommend",
       "name": "레오렉스 1+1 바라클라바 (블랙, 2개)",
       "price": "15,900원",
@@ -58,6 +122,7 @@
     },
     {
       "id": "shaunlee-updown-stepper-blue",
+      "code": "004",
       "type": "recommend",
       "name": "숀리 업다운 스텝퍼 (블루)",
       "price": "37,220원",
@@ -70,6 +135,7 @@
     },
     {
       "id": "tl-factory-hand-warmer-ry-hw5000",
+      "code": "005",
       "type": "recommend",
       "name": "티엘팩토리 충전식 손난로 RY-HW5000",
       "price": "14,000원",

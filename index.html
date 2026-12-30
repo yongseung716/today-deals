@@ -49,6 +49,14 @@
         <button class="tab" type="button" role="tab" id="tab-deal" data-tab="deal" aria-selected="false" aria-controls="deal-list" tabindex="-1">오늘 특가</button>
         <button class="tab" type="button" role="tab" id="tab-recommend" data-tab="recommend" aria-selected="false" aria-controls="deal-list" tabindex="-1">추천템</button>
       </div>
+      <div class="search-row" role="search">
+        <div class="search-field">
+          <svg class="search-icon" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="7" cy="7" r="4.5" stroke="currentColor" stroke-width="1.6"/><path d="m10.5 10.5 3 3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+          <input id="search-input" class="search-input" type="search" inputmode="search" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" placeholder="번호(001)나 상품명으로 찾기" aria-label="번호나 상품명으로 찾기">
+          <button type="button" id="search-clear" class="search-clear" aria-label="검색어 지우기" hidden>×</button>
+        </div>
+        <button type="button" id="essentials-jump" class="essentials-jump" aria-label="생필품 섹션으로 이동">생필품 ↓</button>
+      </div>
     </nav>
 
     <main id="main">
