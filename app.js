@@ -382,7 +382,7 @@
 
   function emptyCopy() {
     if (state.tab === 'deal') {
-      return { title: '오늘 저녁 7시 첫 특가가 올라와요', sub: '새 특가가 올라오면 이곳에 바로 보여 드릴게요.' };
+      return { title: '새 특가 준비 중이에요', sub: '새 특가가 올라오면 이곳에 바로 보여 드릴게요.' };
     }
     if (state.tab === 'recommend') {
       return { title: '추천템을 준비하고 있어요', sub: '좋은 상품이 준비되면 이곳에 보여 드릴게요.' };
