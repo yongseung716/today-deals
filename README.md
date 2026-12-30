@@ -84,16 +84,19 @@ assets/products/*.webp  상품 썸네일 (자체 제작 일러스트)
 ```json
 "essentials": [
   {
-    "name": "탐사수 무라벨 2L 12개",
-    "price": "6,590원",
-    "price_note": "2L×12 · 12/30 기준",
-    "url": "https://www.coupang.com/vp/products/...",
-    "affiliate_url": "https://link.coupang.com/a/...",
-    "widget_url": "https://coupa.ng/...",
-    "image": "assets/products/water.webp"
+    "id": "tamsa-saemmul-2l-12",
+    "name": "탐사 샘물, 2L, 12개",
+    "price": "5,990원",
+    "price_note": "100ml당 25원 · 2026-12-30 기준",
+    "image": "https://...",
+    "url": "https://www.coupang.com/vp/products/7689270513?itemId=20877904723",
+    "affiliate_url": "https://link.coupang.com/a/jTydjTal3s",
+    "widget_url": "https://coupa.ng/csklWD"
   }
 ]
 ```
+
+- 현재 등록된 4종: 탐사 샘물 2L×12 · 코멧 순백 3겹 라벤더 바닐라 롤화장지 30m×30개입 · 탐사 클래식 물티슈 캡형 100매×10개 · 리퀴드 실내건조 중성 세탁 액체세제 2.5L×4개 (모두 공식 위젯 연결).
 
 - 필드 구성은 `items[]`와 같습니다(`name` 필수, 나머지 선택). `widget_url`이 있으면 공식 위젯(120×240 iframe) 카드로, 없으면 썸네일 + `보러 가기` 카드로 보입니다.
 - 생필품 카드의 배지는 기본 `생필품`이며, `badge`로 바꿀 수 있습니다.

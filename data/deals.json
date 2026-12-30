@@ -1,7 +1,48 @@
 {
-  "updated_at": "2026-12-30T13:00:00+09:00",
+  "updated_at": "2026-12-30T13:15:00+09:00",
   "disclosure": "이 페이지는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다. 가격·재고는 시점에 따라 변동될 수 있습니다.",
-  "essentials": [],
+  "essentials": [
+    {
+      "id": "tamsa-saemmul-2l-12",
+      "name": "탐사 샘물, 2L, 12개",
+      "price": "5,990원",
+      "price_note": "100ml당 25원 · 2026-12-30 기준",
+      "image": "https://t1c.coupangcdn.com/thumbnails/remote/212x212ex/image/retail/images/98283262330418-a963e31f-3198-4813-a0a2-f45b6bed09e7.jpg",
+      "url": "https://www.coupang.com/vp/products/7689270513?itemId=20877904723",
+      "affiliate_url": "https://link.coupang.com/a/jTydjTal3s",
+      "widget_url": "https://coupa.ng/csklWD"
+    },
+    {
+      "id": "comet-roll-tissue-30m-30",
+      "name": "코멧 순백 3겹 라벤더 바닐라 롤화장지, 30m, 30개입, 1개",
+      "price": "11,990원",
+      "price_note": "10m당 133원 · 2026-12-30 기준",
+      "image": "https://t4a.coupangcdn.com/thumbnails/remote/212x212ex/image/retail/images/16410130977344-449f81df-4e44-485e-af90-dc92159e4165.jpg",
+      "url": "https://www.coupang.com/vp/products/261192458?itemId=816702952",
+      "affiliate_url": "https://link.coupang.com/a/jTyfJlyN8n",
+      "widget_url": "https://coupa.ng/cskl7t"
+    },
+    {
+      "id": "tamsa-wipes-100x10",
+      "name": "탐사 클래식 물티슈 캡형, 100매, 10개",
+      "price": "7,890원",
+      "price_note": "장당 약 7.9원 · 2026-12-30 기준",
+      "image": "https://thumbnail12.coupangcdn.com/thumbnails/remote/212x212ex/image/retail/images/406694186720002-73dc50df-9a55-4c6c-95b6-5bf719910328.jpg",
+      "url": "https://www.coupang.com/vp/products/305672892?itemId=963428194",
+      "affiliate_url": "https://link.coupang.com/a/jTyhBkGDoO",
+      "widget_url": "https://coupa.ng/cskmh0"
+    },
+    {
+      "id": "liquid-detergent-2.5l-4",
+      "name": "리퀴드 실내건조 중성 세탁 액체세제, 4개, 2.5L",
+      "price": "7,940원",
+      "price_note": "100ml당 79원 · 2026-12-30 기준",
+      "image": "https://t5a.coupangcdn.com/thumbnails/remote/212x212ex/image/retail/images/2026/10/09/12/9/fd52db95-2c34-4381-8e1d-d81a465f1c49.jpg",
+      "url": "https://www.coupang.com/vp/products/9116096390?itemId=26812913660",
+      "affiliate_url": "https://link.coupang.com/a/jTyksFC6tU",
+      "widget_url": "https://coupa.ng/cskmvp"
+    }
+  ],
   "items": [
     {
       "id": "leorex-balaclava-2p",
