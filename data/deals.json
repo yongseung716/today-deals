@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-31T08:02:00+09:00",
+  "updated_at": "2026-12-31T08:25:00+09:00",
   "disclosure": "이 페이지는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다. 가격·재고는 시점에 따라 변동될 수 있습니다.",
   "seasonal_title": "지금 딱 필요한 계절템",
   "seasonal_subtitle": "한파·겨울 필수템 모음",
@@ -99,7 +99,41 @@
   "tech_subtitle": "단가 큰 인기 가전·디지털 모음",
   "tech_emoji": "💻",
   "tech_empty": "가전·IT 특가 준비 중이에요",
-  "tech": [],
+  "tech": [
+    {
+      "id": "samsung-4k-uhd-mini-led-tv-ku55mh70afxkr-stand-55",
+      "code": "022",
+      "name": "삼성전자 4K UHD Mini LED TV, KU55MH70AFXKR, 방문설치, 스탠드형, 138cm(55인치)",
+      "price": "619,430원",
+      "price_note": "스탠드형·방문설치 · 무료배송·설치비 0원 · 다나와 타 몰 최저가 946,010원 대비 -34.5% · 2026-12-31 08:20 확인 기준 · 변동 가능",
+      "image": "https://t1c.coupangcdn.com/thumbnails/remote/212x212ex/image/vendor_inventory/79d1/516081c123721460e11c902e17c3820a99948a9ec9cd0baa1a05cbc0b70c.jpg",
+      "url": "https://www.coupang.com/vp/products/9486705443?itemId=28250106941",
+      "affiliate_url": "https://link.coupang.com/a/jUSP3e98bA",
+      "widget_url": "https://coupa.ng/cslD3a"
+    },
+    {
+      "id": "lg-puricare-aero-hit-as105gwjc-white",
+      "code": "023",
+      "name": "LG전자 퓨리케어 에어로 Hit 31.4㎡ 방문설치, 화이트, AS105GWJC",
+      "price": "233,820원",
+      "price_note": "화이트 · 무료배송·무료설치 · 2026-12-31 기준 · 변동 가능",
+      "image": "https://thumbnail15.coupangcdn.com/thumbnails/remote/212x212ex/image/retail/images/2026/02/02/9/5/ccdc18bb-3260-4d68-b686-d0d11ec7222f.jpg",
+      "url": "https://www.coupang.com/vp/products/9349888771?itemId=27737025209",
+      "affiliate_url": "https://link.coupang.com/a/jUSSWNbAe4",
+      "widget_url": "https://coupa.ng/cslD47"
+    },
+    {
+      "id": "apple-2026-airpods-5-anc-mkfw4kh-a-white",
+      "code": "024",
+      "name": "Apple 2026 에어팟 5 액티브 노이즈 캔슬링 블루투스 이어폰, MKFW4KH/A, 화이트",
+      "price": "188,520원",
+      "price_note": "화이트(유선 충전 케이스) · 로켓배송 · 역대 최저 179,090원(12/24)보다 +9,430원 · 2026-12-31 기준 · 변동 가능",
+      "image": "https://t5c.coupangcdn.com/thumbnails/remote/212x212ex/image/retail/images/2026/09/10/7/7/ce512298-9be6-447c-ab11-3cbcd8c346d2.jpg",
+      "url": "https://www.coupang.com/vp/products/9729244277?itemId=29114723176",
+      "affiliate_url": "https://link.coupang.com/a/jUSWQDZBtc",
+      "widget_url": "https://coupa.ng/cslD7I"
+    }
+  ],
   "essentials": [
     {
       "id": "tamsa-saemmul-2l-12",
