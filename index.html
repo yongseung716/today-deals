@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>오늘의 특가</title>
+  <meta name="description" content="오늘의 특가와 추천 상품을 사진·제품명·가격으로 한눈에 모아 보여 주는 페이지">
+  <meta name="theme-color" content="#FBF9F6">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="오늘의 특가">
+  <meta property="og:title" content="오늘의 특가">
+  <meta property="og:description" content="오늘의 특가와 추천 상품을 사진·제품명·가격으로 한눈에.">
+  <meta property="og:url" content="https://yongseung716.github.io/today-deals/">
+  <meta property="og:image" content="https://yongseung716.github.io/today-deals/assets/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/png" sizes="64x64" href="assets/favicon.png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="preload" as="image" href="assets/logo.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="./" aria-label="오늘의 특가 홈">
+        <img class="brand-logo" src="assets/logo.png" alt="" width="40" height="40">
+        <span class="brand-text">
+          <span class="brand-title">오늘의 특가</span>
+          <span class="brand-updated">최종 업데이트 <time id="updated-at">–</time></span>
+        </span>
+      </a>
+      <a class="threads-link" href="https://www.threads.net/@lys98793" target="_blank" rel="noopener noreferrer" aria-label="Threads @lys98793 (새 창)">
+        <span class="threads-name">Threads</span>
+        <span class="threads-handle">@lys98793</span>
+        <svg class="ext-icon" viewBox="0 0 12 12" fill="none" aria-hidden="true">
+          <path d="M3.2 8.8 8.8 3.2M4.2 3.2h4.6v4.6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </a>
+    </div>
+  </header>
+
+  <div class="page">
+    <p class="notice" role="note">이 페이지는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다. 가격·재고는 시점에 따라 변동될 수 있습니다.</p>
+
+    <nav class="tabs-bar" aria-label="상품 분류">
+      <div class="tabs" role="tablist" aria-label="상품 분류">
+        <button class="tab" type="button" role="tab" id="tab-all" data-tab="all" aria-selected="true" aria-controls="deal-list">전체</button>
+        <button class="tab" type="button" role="tab" id="tab-deal" data-tab="deal" aria-selected="false" aria-controls="deal-list" tabindex="-1">오늘 특가</button>
+        <button class="tab" type="button" role="tab" id="tab-recommend" data-tab="recommend" aria-selected="false" aria-controls="deal-list" tabindex="-1">추천템</button>
+      </div>
+    </nav>
+
+    <main id="main">
+      <section id="deal-list" class="deal-list" role="tabpanel" aria-labelledby="tab-all" aria-live="polite"></section>
+    </main>
+  </div>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <a class="footer-brand" href="./">
+        <img src="assets/logo.png" alt="" width="22" height="22">
+        <span>오늘의 특가</span>
+      </a>
+      <span class="footer-dot" aria-hidden="true">·</span>
+      <a class="footer-link" href="https://www.threads.net/@lys98793" target="_blank" rel="noopener noreferrer">Threads @lys98793</a>
+      <p class="footer-note">가격·재고는 시점에 따라 변동될 수 있습니다.</p>
+    </div>
+  </footer>
+
+  <noscript>
+    <p class="noscript">상품 목록을 보려면 브라우저 설정에서 JavaScript를 켜 주세요.</p>
+  </noscript>
+  <script src="app.js" defer></script>
+</body>
+</html>

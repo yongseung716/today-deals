@@ -1,0 +1,333 @@
+/* 오늘의 특가 — renders data/deals.json into the card list */
+(() => {
+  'use strict';
+
+  const DATA_URL = 'data/deals.json';
+  const DEFAULT_IMAGE = 'assets/products/placeholder.webp';
+  const TABS = ['all', 'deal', 'recommend'];
+
+  const listEl = document.getElementById('deal-list');
+  const updatedEl = document.getElementById('updated-at');
+  const noticeEl = document.querySelector('.notice');
+  const tabButtons = Array.from(document.querySelectorAll('.tab[role="tab"]'));
+
+  const state = { items: [], tab: 'all', loaded: false };
+
+  const EMPTY_ART =
+    '<svg class="empty-art" viewBox="0 0 120 120" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">' +
+      '<circle cx="60" cy="60" r="56" fill="#FCEDE7"/>' +
+      '<g transform="rotate(-10 60 60)">' +
+        '<rect x="34" y="22" width="52" height="74" rx="16" fill="#EE7255"/>' +
+        '<circle cx="60" cy="36" r="4.5" fill="#FCEDE7"/>' +
+        '<circle cx="60" cy="62" r="16" fill="#FCEBE4"/>' +
+        '<path d="M60 62V52" stroke="#E05E40" stroke-width="3.2" stroke-linecap="round"/>' +
+        '<path d="M60 62l-6.5 6.5" stroke="#E05E40" stroke-width="3.2" stroke-linecap="round"/>' +
+        '<circle cx="60" cy="62" r="2.4" fill="#E05E40"/>' +
+      '</g>' +
+      '<path d="M100 22l2.4 6.1 6.1 2.4-6.1 2.4-2.4 6.1-2.4-6.1-6.1-2.4 6.1-2.4z" fill="#E7B24A"/>' +
+    '</svg>';
+
+  init();
+
+  function init() {
+    state.tab = readTabFromHash();
+    syncTabs();
+    bindTabs();
+    loadDeals();
+  }
+
+  /* ---------- Tabs ---------- */
+  function readTabFromHash() {
+    const h = location.hash.replace(/^#/, '');
+    return TABS.includes(h) ? h : 'all';
+  }
+
+  function bindTabs() {
+    tabButtons.forEach((btn, idx) => {
+      btn.addEventListener('click', () => setTab(btn.dataset.tab));
+      btn.addEventListener('keydown', (e) => {
+        if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(e.key)) return;
+        e.preventDefault();
+        let next = idx;
+        if (e.key === 'ArrowRight') next = (idx + 1) % tabButtons.length;
+        if (e.key === 'ArrowLeft') next = (idx - 1 + tabButtons.length) % tabButtons.length;
+        if (e.key === 'Home') next = 0;
+        if (e.key === 'End') next = tabButtons.length - 1;
+        tabButtons[next].focus();
+        setTab(tabButtons[next].dataset.tab);
+      });
+    });
+    window.addEventListener('hashchange', () => {
+      const t = readTabFromHash();
+      if (t !== state.tab) {
+        state.tab = t;
+        syncTabs();
+        if (state.loaded) renderList();
+      }
+    });
+  }
+
+  function setTab(tab) {
+    if (!TABS.includes(tab) || tab === state.tab) return;
+    state.tab = tab;
+    syncTabs();
+    const base = location.pathname + location.search;
+    history.replaceState(null, '', tab === 'all' ? base : base + '#' + tab);
+    if (state.loaded) renderList();
+  }
+
+  function syncTabs() {
+    tabButtons.forEach((btn) => {
+      const selected = btn.dataset.tab === state.tab;
+      btn.setAttribute('aria-selected', String(selected));
+      btn.tabIndex = selected ? 0 : -1;
+    });
+    listEl.setAttribute('aria-labelledby', 'tab-' + state.tab);
+  }
+
+  /* ---------- Data ---------- */
+  async function loadDeals() {
+    showSkeletons();
+    try {
+      const res = await fetch(DATA_URL, { cache: 'no-store' });
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      const data = await res.json();
+      applyData(data);
+      state.loaded = true;
+      listEl.removeAttribute('aria-busy');
+      renderList();
+    } catch (err) {
+      console.warn('deals load failed:', err);
+      listEl.removeAttribute('aria-busy');
+      showError();
+    }
+  }
+
+  function applyData(data) {
+    const raw = Array.isArray(data && data.items) ? data.items : [];
+    state.items = raw
+      .filter((it) => it && typeof it.name === 'string' && it.name.trim())
+      .map((it, i) => normalizeItem(it, i));
+
+    const updatedAt = data && typeof data.updated_at === 'string' ? data.updated_at : '';
+    updateUpdatedLabel(updatedAt);
+
+    if (data && typeof data.disclosure === 'string' && data.disclosure.trim()) {
+      noticeEl.textContent = data.disclosure.trim();
+    }
+  }
+
+  function normalizeItem(it, index) {
+    const type = it.type === 'deal' ? 'deal' : 'recommend';
+    const price = typeof it.price === 'number'
+      ? it.price.toLocaleString('ko-KR') + '원'
+      : (typeof it.price === 'string' ? it.price.trim() : '');
+    return {
+      id: typeof it.id === 'string' && it.id ? it.id : 'item-' + index,
+      type,
+      name: it.name.trim(),
+      price,
+      note: typeof it.price_note === 'string' ? it.price_note.trim() : '',
+      badge: typeof it.badge === 'string' && it.badge.trim()
+        ? it.badge.trim()
+        : (type === 'deal' ? '오늘 특가' : '추천템'),
+      image: typeof it.image === 'string' && it.image.trim() ? it.image.trim() : DEFAULT_IMAGE,
+      link: pickLink(it),
+    };
+  }
+
+  // affiliate_url wins when present; otherwise url. Only http(s) links are accepted.
+  function pickLink(it) {
+    for (const key of ['affiliate_url', 'url']) {
+      const v = typeof it[key] === 'string' ? it[key].trim() : '';
+      if (/^https?:\/\//i.test(v)) return v;
+    }
+    return '';
+  }
+
+  function updateUpdatedLabel(iso) {
+    const dt = iso ? new Date(iso) : null;
+    if (!dt || isNaN(dt.getTime())) {
+      updatedEl.textContent = '–';
+      updatedEl.removeAttribute('datetime');
+      return;
+    }
+    const parts = new Intl.DateTimeFormat('ko-KR', {
+      timeZone: 'Asia/Seoul',
+      year: 'numeric', month: '2-digit', day: '2-digit',
+      hour: '2-digit', minute: '2-digit', hourCycle: 'h23',
+    }).formatToParts(dt);
+    const get = (t) => (parts.find((p) => p.type === t) || {}).value || '';
+    updatedEl.dateTime = dt.toISOString();
+    updatedEl.textContent = get('year') + '.' + get('month') + '.' + get('day') + ' ' + get('hour') + ':' + get('minute');
+  }
+
+  /* ---------- Render ---------- */
+  function visibleItems() {
+    if (state.tab === 'all') return state.items;
+    return state.items.filter((it) => it.type === state.tab);
+  }
+
+  function renderList() {
+    const items = visibleItems();
+    listEl.textContent = '';
+    if (items.length === 0) {
+      listEl.appendChild(emptyState());
+      return;
+    }
+    const frag = document.createDocumentFragment();
+    items.forEach((it, i) => frag.appendChild(renderCard(it, i)));
+    listEl.appendChild(frag);
+  }
+
+  function renderCard(it, index) {
+    const card = document.createElement('article');
+    card.className = 'card';
+    card.dataset.type = it.type;
+    card.dataset.id = it.id;
+    card.style.setProperty('--i', String(Math.min(index, 8)));
+
+    // thumbnail
+    const thumb = document.createElement(it.link ? 'a' : 'div');
+    thumb.className = 'thumb';
+    if (it.link) {
+      thumb.href = it.link;
+      thumb.target = '_blank';
+      thumb.rel = 'sponsored noopener noreferrer';
+      thumb.tabIndex = -1;
+      thumb.setAttribute('aria-hidden', 'true');
+    }
+    const img = document.createElement('img');
+    img.src = it.image;
+    img.alt = '';
+    img.loading = 'lazy';
+    img.decoding = 'async';
+    img.width = 800;
+    img.height = 800;
+    img.addEventListener('error', () => {
+      if (img.src.indexOf(DEFAULT_IMAGE) === -1) img.src = DEFAULT_IMAGE;
+    });
+    thumb.appendChild(img);
+
+    const badge = document.createElement('span');
+    badge.className = 'badge' + (it.type === 'deal' ? ' badge-deal' : '');
+    badge.textContent = it.badge;
+    thumb.appendChild(badge);
+    card.appendChild(thumb);
+
+    // body
+    const body = document.createElement('div');
+    body.className = 'card-body';
+
+    const name = document.createElement('h2');
+    name.className = 'name';
+    name.textContent = it.name;
+    body.appendChild(name);
+
+    if (it.price) {
+      const price = document.createElement('p');
+      price.className = 'price';
+      price.textContent = it.price;
+      body.appendChild(price);
+    }
+    if (it.note) {
+      const note = document.createElement('p');
+      note.className = 'note';
+      note.textContent = it.note;
+      body.appendChild(note);
+    }
+
+    if (it.link) {
+      const buy = document.createElement('a');
+      buy.className = 'buy';
+      buy.href = it.link;
+      buy.target = '_blank';
+      buy.rel = 'sponsored noopener noreferrer';
+      buy.setAttribute('aria-label', it.name + ' 보러 가기 (새 창)');
+      buy.appendChild(document.createTextNode('보러 가기'));
+      const arrow = document.createElement('span');
+      arrow.className = 'arrow';
+      arrow.setAttribute('aria-hidden', 'true');
+      arrow.textContent = '→';
+      buy.appendChild(arrow);
+      body.appendChild(buy);
+    } else {
+      const soon = document.createElement('span');
+      soon.className = 'buy';
+      soon.setAttribute('aria-disabled', 'true');
+      soon.textContent = '준비 중';
+      body.appendChild(soon);
+    }
+
+    card.appendChild(body);
+    return card;
+  }
+
+  function emptyCopy() {
+    if (state.tab === 'deal') {
+      return { title: '오늘 저녁 7시 첫 특가가 올라와요', sub: '새 특가가 올라오면 이곳에 바로 보여 드릴게요.' };
+    }
+    if (state.tab === 'recommend') {
+      return { title: '추천템을 준비하고 있어요', sub: '좋은 상품이 준비되면 이곳에 보여 드릴게요.' };
+    }
+    return { title: '아직 올라온 상품이 없어요', sub: '곧 새로운 특가와 추천템이 올라와요.' };
+  }
+
+  function emptyState() {
+    const copy = emptyCopy();
+    const wrap = document.createElement('div');
+    wrap.className = 'empty';
+    wrap.innerHTML = EMPTY_ART;
+    const title = document.createElement('p');
+    title.className = 'empty-title';
+    title.textContent = copy.title;
+    const sub = document.createElement('p');
+    sub.className = 'empty-sub';
+    sub.textContent = copy.sub;
+    wrap.appendChild(title);
+    wrap.appendChild(sub);
+    return wrap;
+  }
+
+  function showSkeletons() {
+    listEl.setAttribute('aria-busy', 'true');
+    listEl.textContent = '';
+    const frag = document.createDocumentFragment();
+    for (let i = 0; i < 3; i++) {
+      const sk = document.createElement('div');
+      sk.className = 'sk';
+      sk.setAttribute('aria-hidden', 'true');
+      sk.innerHTML =
+        '<div class="sk-thumb"></div>' +
+        '<div class="sk-body">' +
+          '<div class="sk-line" style="width:82%"></div>' +
+          '<div class="sk-line" style="width:48%"></div>' +
+          '<div class="sk-line" style="width:64%"></div>' +
+          '<div class="sk-line sk-btn"></div>' +
+        '</div>';
+      frag.appendChild(sk);
+    }
+    listEl.appendChild(frag);
+  }
+
+  function showError() {
+    listEl.textContent = '';
+    const box = document.createElement('div');
+    box.className = 'state';
+    const title = document.createElement('p');
+    title.className = 'state-title';
+    title.textContent = '상품 정보를 불러오지 못했어요';
+    const sub = document.createElement('p');
+    sub.className = 'state-sub';
+    sub.textContent = '인터넷 연결을 확인한 뒤 다시 시도해 주세요.';
+    const retry = document.createElement('button');
+    retry.type = 'button';
+    retry.className = 'retry';
+    retry.textContent = '다시 불러오기';
+    retry.addEventListener('click', loadDeals);
+    box.appendChild(title);
+    box.appendChild(sub);
+    box.appendChild(retry);
+    listEl.appendChild(box);
+  }
+})();
