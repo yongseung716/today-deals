@@ -335,6 +335,8 @@ button { font: inherit; }
   gap: 12px;
 }
 
+.deal-list[hidden] { display: none; }
+
 .card {
   display: flex;
   gap: 12px;

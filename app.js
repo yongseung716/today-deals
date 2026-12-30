@@ -106,9 +106,9 @@
     if (searchClearEl) searchClearEl.hidden = !searchInputEl.value;
   }
 
-  // "1", "001" and "#001" all normalize to "001" (3-digit card code).
+  // "1", "01", "001", "#1", "#001" and "# 001" all normalize to "001" (3-digit card code).
   function normalizeCodeQuery(raw) {
-    const s = String(raw || '').replace(/^#+/, '').trim();
+    const s = String(raw || '').trim().replace(/^#+/, '').replace(/\s+/g, '');
     return /^\d{1,3}$/.test(s) ? s.padStart(3, '0') : null;
   }
 
@@ -129,7 +129,9 @@
 
   function cardMatches(card, q, codeQuery) {
     if (!q) return true;
-    if (codeQuery !== null && card.dataset.code === codeQuery) return true;
+    // A number query ("6", "016", "#022" …) is a code lookup only, so "6"
+    // finds #006 without also matching "600g" in another card's name.
+    if (codeQuery !== null) return card.dataset.code === codeQuery;
     return (card.dataset.search || '').indexOf(q) !== -1;
   }
 
@@ -148,21 +150,9 @@
       if (show) visible += 1;
     });
 
-    if (listEmptyEl) {
-      if (visible === 0) {
-        const copy = q
-          ? { title: '검색 결과가 없어요', sub: '다른 번호나 상품명으로 찾아보세요.' }
-          : emptyCopy();
-        setEmptyCopy(listEmptyEl, copy.title, copy.sub);
-        listEmptyEl.hidden = false;
-      } else {
-        listEmptyEl.hidden = true;
-      }
-    }
-
+    let essVisible = 0;
     if (essentialsEl && essentialsListEl) {
       const cards = Array.from(essentialsListEl.querySelectorAll('.card'));
-      let essVisible = 0;
       cards.forEach((card) => {
         const show = cardMatches(card, q, codeQuery);
         card.hidden = !show;
@@ -172,9 +162,9 @@
       else essentialsEl.hidden = Boolean(q);
     }
 
+    let seaVisible = 0;
     if (seasonalEl && seasonalListEl) {
       const cards = Array.from(seasonalListEl.querySelectorAll('.card'));
-      let seaVisible = 0;
       cards.forEach((card) => {
         const show = cardMatches(card, q, codeQuery);
         card.hidden = !show;
@@ -184,9 +174,9 @@
       else seasonalEl.hidden = Boolean(q);
     }
 
+    let techVisible = 0;
     if (techEl && techListEl) {
       const cards = Array.from(techListEl.querySelectorAll('.card'));
-      let techVisible = 0;
       cards.forEach((card) => {
         const show = cardMatches(card, q, codeQuery);
         card.hidden = !show;
@@ -194,6 +184,30 @@
       });
       if (cards.length > 0) techEl.hidden = techVisible === 0;
       else techEl.hidden = Boolean(q);
+    }
+
+    // "검색 결과가 없어요" only when no section has a match. When the search
+    // matches cards below the main list (#006~#024) and none in the top list,
+    // collapse the main list so the matching card sits right under the search bar.
+    const otherVisible = essVisible + seaVisible + techVisible;
+    const totalVisible = visible + otherVisible;
+    listEl.hidden = Boolean(q) && visible === 0 && otherVisible > 0;
+
+    if (listEmptyEl) {
+      if (q) {
+        if (totalVisible === 0) {
+          setEmptyCopy(listEmptyEl, '검색 결과가 없어요', '다른 번호나 상품명으로 찾아보세요.');
+          listEmptyEl.hidden = false;
+        } else {
+          listEmptyEl.hidden = true;
+        }
+      } else if (visible === 0) {
+        const copy = emptyCopy();
+        setEmptyCopy(listEmptyEl, copy.title, copy.sub);
+        listEmptyEl.hidden = false;
+      } else {
+        listEmptyEl.hidden = true;
+      }
     }
 
     if (jumpEl) jumpEl.hidden = !essentialsEl || essentialsEl.hidden;
