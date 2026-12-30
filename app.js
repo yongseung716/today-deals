@@ -106,6 +106,7 @@
       state.loaded = true;
       listEl.removeAttribute('aria-busy');
       renderList();
+      renderEssentials();
     } catch (err) {
       console.warn('deals load failed:', err);
       listEl.removeAttribute('aria-busy');
@@ -199,11 +200,6 @@
   }
 
   function renderList() {
-    renderDeals();
-    renderEssentials();
-  }
-
-  function renderDeals() {
     const items = visibleItems();
     listEl.textContent = '';
     if (items.length === 0) {
@@ -216,6 +212,7 @@
   }
 
   /* ---------- Essentials (같이 담기 좋은 생필품) ---------- */
+  // Rendered once after data loads so switching tabs never reloads the widget iframes.
   function renderEssentials() {
     if (!essentialsEl || !essentialsListEl) return;
     essentialsEl.hidden = false;
