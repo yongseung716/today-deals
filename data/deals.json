@@ -1,5 +1,5 @@
 {
-  "updated_at": "2027-01-01T07:41:40+09:00",
+  "updated_at": "2027-01-01T08:19:00+09:00",
   "disclosure": "이 페이지는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다. 가격·재고는 시점에 따라 변동될 수 있습니다.",
   "seasonal_title": "지금 딱 필요한 계절템",
   "seasonal_subtitle": "한파·겨울 필수템 모음",
@@ -239,6 +239,58 @@
       "url": "https://www.coupang.com/vp/products/9837625966?itemId=29490317385",
       "affiliate_url": "https://link.coupang.com/a/jUKehwzJdc",
       "widget_url": "https://coupa.ng/cslzQL"
+    },
+    {
+      "id": "persil-deepclean-lavender-gel-max-drum-2-5l-1",
+      "code": "033",
+      "type": "deal",
+      "name": "퍼실 딥클린 초미세세탁 라벤더젤 맥스 드럼용 액체세제 본품, 2.5L, 1개",
+      "price": "12,240원",
+      "price_note": "와우회원가(일반 17,000원) · 100ml당 490원 · 로켓배송 · 골드박스 4위 · 최근 평균 13,971~14,139원 대비 -13% · 이전 최저 12,410원 경신 역대 최저 · 골드박스 2027-01-01 23:59 종료 · 07:44~07:48 확인 기준 · 변동 가능",
+      "date": "2027-01-01",
+      "image": "https://thumbnail.coupangcdn.com/thumbnails/remote/212x212ex/image/retail/images/2026/03/04/18/7/b9ee3a28-e1aa-40dd-8364-a50beb2bb1f8.jpg",
+      "url": "https://www.coupang.com/vp/products/9412210192?itemId=29495341464",
+      "affiliate_url": "https://link.coupang.com/a/jWvktmagw0",
+      "widget_url": "https://coupa.ng/csnn6h"
+    },
+    {
+      "id": "illiyoon-ceramide-ato-concentrated-cream-230ml-1",
+      "code": "034",
+      "type": "deal",
+      "name": "일리윤 세라마이드 아토 집중크림, 230ml, 1개",
+      "price": "10,590원",
+      "price_note": "와우회원가(일반 13,300원) · 로켓배송 · 골드박스 · 60일 평균 13,511원 대비 -22% · 60일 최저 10,500원 근접 · 골드박스 2027-01-01 23:59 종료 · 07:44~07:48 확인 기준 · 변동 가능",
+      "date": "2027-01-01",
+      "image": "https://thumbnail.coupangcdn.com/thumbnails/remote/212x212ex/image/retail/images/2025/12/08/11/9/d2a50358-cb0a-41d6-ba0f-ed7b16970b07.jpg",
+      "url": "https://www.coupang.com/vp/products/9262395587?itemId=25144944485",
+      "affiliate_url": "https://link.coupang.com/a/jWvpBDmGjc",
+      "widget_url": "https://coupa.ng/csnn7P"
+    },
+    {
+      "id": "homeplanet-alkaline-aaa-battery-64-1",
+      "code": "035",
+      "type": "deal",
+      "name": "홈플래닛 알카라인 AAA건전지, 64개입, 1개",
+      "price": "12,990원",
+      "price_note": "와우회원가(일반 14,990원) · 1개당 203원 · 로켓배송 · 골드박스 · 평소 14,990~16,990원 대비 -19~24% · 역대 최저가 · 골드박스 2027-01-01 23:59 종료 · 07:44~07:48 확인 기준 · 변동 가능",
+      "date": "2027-01-01",
+      "image": "https://thumbnail.coupangcdn.com/thumbnails/remote/212x212ex/image/retail/images/763576245221736-3fca6dfd-ac51-4077-906b-45971700e1e5.jpg",
+      "url": "https://www.coupang.com/vp/products/220853185?itemId=688970947",
+      "affiliate_url": "https://link.coupang.com/a/jWvsP8pGIC",
+      "widget_url": "https://coupa.ng/csnn9c"
+    },
+    {
+      "id": "coca-cola-original-190ml-30",
+      "code": "036",
+      "type": "deal",
+      "name": "코카콜라 오리지널, 190ml, 30개",
+      "price": "13,440원",
+      "price_note": "와우회원가(일반 15,900원) · 100ml당 236원 · 로켓배송 · 골드박스 2위 · 30~90일 평균 15,681~16,143원 대비 -14~17% · 최저 13,180~13,280원 근접 · 골드박스 2027-01-01 23:59 종료 · 07:44~07:48 확인 기준 · 변동 가능",
+      "date": "2027-01-01",
+      "image": "https://thumbnail.coupangcdn.com/thumbnails/remote/212x212ex/image/retail/images/89720961368927-a2bc7a57-cb63-4376-b222-56cce7c5c2fd.jpg",
+      "url": "https://www.coupang.com/vp/products/9371774?itemId=21184770164",
+      "affiliate_url": "https://link.coupang.com/a/jWvv55o67o",
+      "widget_url": "https://coupa.ng/csnoaq"
     },
     {
       "id": "leorex-balaclava-2p",
