@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-31T08:25:00+09:00",
+  "updated_at": "2026-12-31T09:19:00+09:00",
   "disclosure": "이 페이지는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다. 가격·재고는 시점에 따라 변동될 수 있습니다.",
   "seasonal_title": "지금 딱 필요한 계절템",
   "seasonal_subtitle": "한파·겨울 필수템 모음",
@@ -239,6 +239,32 @@
       "url": "https://www.coupang.com/vp/products/9837625966?itemId=29490317385",
       "affiliate_url": "https://link.coupang.com/a/jUKehwzJdc",
       "widget_url": "https://coupa.ng/cslzQL"
+    },
+    {
+      "id": "wanjeonduyu-blackbean-17grain-high-calcium-190ml-60",
+      "code": "025",
+      "type": "deal",
+      "name": "완전두유 검은콩 17곡 고칼슘, 190ml, 60개",
+      "price": "19,120원",
+      "price_note": "와우회원가(일반 23,900원) · 로켓배송 · 100ml당 168원 · 평균 2.3만 대비 -18% · 골드박스 오늘 12/31 23:59 마감 · 2026-12-31 09:15 확인 기준 · 변동 가능",
+      "date": "2026-12-31",
+      "image": "https://thumbnail10.coupangcdn.com/thumbnails/remote/212x212ex/image/retail/images/317162269483160-4890680e-57f9-4445-a75e-aedb4ca9e4c9.jpg",
+      "url": "https://www.coupang.com/vp/products/7925691039?itemId=22490850926",
+      "affiliate_url": "https://link.coupang.com/a/jUWvVCeyR2",
+      "widget_url": "https://coupa.ng/cslICO"
+    },
+    {
+      "id": "leshatra-1802-infusion-pioni-bouquet-fabric-softener-refill-2l-2",
+      "code": "026",
+      "type": "deal",
+      "name": "르샤트라1802 인퓨전 초고농축 실내건조 섬유유연제 피오니부케향 리필, 2L, 2개",
+      "price": "10,650원",
+      "price_note": "와우회원가(일반 15,900원) · 로켓배송 · 100ml당 267원 · 평균 1.5만 대비 -29% · 골드박스 오늘 12/31 23:59 마감 · 2026-12-31 09:15 확인 기준 · 변동 가능",
+      "date": "2026-12-31",
+      "image": "https://thumbnail5.coupangcdn.com/thumbnails/remote/212x212ex/image/retail/images/634635959411553-3d0b19cf-3236-4081-95ce-10eb3b12aa37.png",
+      "url": "https://www.coupang.com/vp/products/6612343792?itemId=18037611250",
+      "affiliate_url": "https://link.coupang.com/a/jUWzbdFCMe",
+      "widget_url": "https://coupa.ng/cslIKk"
     },
     {
       "id": "leorex-balaclava-2p",
