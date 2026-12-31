@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-31T17:57:00+09:00",
+  "updated_at": "2026-12-31T17:59:00+09:00",
   "disclosure": "이 페이지는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다. 가격·재고는 시점에 따라 변동될 수 있습니다.",
   "seasonal_title": "지금 딱 필요한 계절템",
   "seasonal_subtitle": "한파·겨울 필수템 모음",
@@ -214,19 +214,6 @@
     }
   ],
   "items": [
-    {
-      "id": "starbucks-cafe-mocha-270ml-10",
-      "code": "031",
-      "type": "deal",
-      "name": "스타벅스 카페 모카, 10개, 270ml",
-      "price": "13,900원",
-      "price_note": "10,000원 쿠폰 적용가 · 참고가 23,900원 · 개당 1,390원 · 100ml당 515원 · 로켓프레시(위젯 배지) · 2026-12-31 17:55 확인 기준 · 계정·시점에 따라 쿠폰 노출·최종가·배송비·소비기한 변동 가능",
-      "date": "2026-12-31",
-      "image": "https://thumbnail12.coupangcdn.com/thumbnails/remote/212x212ex/image/rs_quotation_api/tl2z8fn7/2cd7f0632f20402e93af3ce2de953f52.jpg",
-      "url": "https://www.coupang.com/vp/products/9661805488?itemId=28883978036",
-      "affiliate_url": "https://link.coupang.com/a/jVxVUQ7lNA",
-      "widget_url": "https://coupa.ng/csmHge"
-    },
     {
       "id": "dahyang-smoked-duck-600g-2",
       "code": "001",
