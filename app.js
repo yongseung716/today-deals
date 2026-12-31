@@ -6,7 +6,12 @@
   const DEFAULT_IMAGE = 'assets/products/placeholder.webp';
   const TABS = ['all', 'deal', 'recommend'];
 
+  const mainEl = document.getElementById('main');
+  const todayEl = document.getElementById('today');
+  const todayDateEl = document.getElementById('today-date');
   const listEl = document.getElementById('deal-list');
+  const pastEl = document.getElementById('past');
+  const pastListEl = document.getElementById('past-list');
   const essentialsEl = document.getElementById('essentials');
   const essentialsListEl = document.getElementById('essentials-list');
   const seasonalEl = document.getElementById('seasonal');
@@ -26,9 +31,17 @@
   const searchClearEl = document.getElementById('search-clear');
   const jumpEl = document.getElementById('essentials-jump');
 
-  let listEmptyEl = null;
+  let todayEmptyEl = null;
+  let pastEmptyEl = null;
+  let searchEmptyEl = null;
 
-  const state = { items: [], essentials: [], seasonal: [], seasonalEmpty: '', tech: [], techEmpty: '', tab: 'all', loaded: false, query: '' };
+  // todayItems = items whose type is "deal" and date is today (Asia/Seoul);
+  // pastItems = everything else in items (yesterday's deals + recommend items).
+  const state = {
+    items: [], todayItems: [], pastItems: [], todayKST: '',
+    essentials: [], seasonal: [], seasonalEmpty: '', tech: [], techEmpty: '',
+    tab: 'all', loaded: false, query: '',
+  };
 
   // Placeholder chips shown while `essentials` is still empty (before widget codes arrive).
   const ESSENTIAL_PLACEHOLDERS = [
@@ -59,6 +72,7 @@
     syncTabs();
     bindTabs();
     bindSearch();
+    buildSearchEmpty();
     loadDeals();
   }
 
@@ -141,14 +155,31 @@
     if (!state.loaded) return;
     const q = state.query.trim().toLowerCase();
     const codeQuery = normalizeCodeQuery(q);
+    const searching = Boolean(q);
 
-    let visible = 0;
+    // With a query, every section is searched regardless of tab so a hit in
+    // any section (#033 in 오늘 특가, #001 in 추천템·지난 특가, #006 in 생필품 …)
+    // is never reported as "검색 결과가 없어요". Without a query the tabs pick
+    // the top sections: 전체 = both, 오늘 특가 = today only, 추천템 = past only;
+    // the fixed sections below (생필품 · 계절템 · 가전·IT) show in every tab.
+    const todayTabOk = searching || state.tab === 'all' || state.tab === 'deal';
+    const pastTabOk = searching || state.tab === 'all' || state.tab === 'recommend';
+
+    let todayVisible = 0;
     Array.from(listEl.querySelectorAll('.card')).forEach((card) => {
-      const inTab = state.tab === 'all' || card.dataset.type === state.tab;
-      const show = inTab && cardMatches(card, q, codeQuery);
+      const show = todayTabOk && cardMatches(card, q, codeQuery);
       card.hidden = !show;
-      if (show) visible += 1;
+      if (show) todayVisible += 1;
     });
+
+    let pastVisible = 0;
+    if (pastListEl) {
+      Array.from(pastListEl.querySelectorAll('.card')).forEach((card) => {
+        const show = pastTabOk && cardMatches(card, q, codeQuery);
+        card.hidden = !show;
+        if (show) pastVisible += 1;
+      });
+    }
 
     let essVisible = 0;
     if (essentialsEl && essentialsListEl) {
@@ -186,28 +217,24 @@
       else techEl.hidden = Boolean(q);
     }
 
-    // "검색 결과가 없어요" only when no section has a match. When the search
-    // matches cards below the main list (#006~#024) and none in the top list,
-    // collapse the main list so the matching card sits right under the search bar.
-    const otherVisible = essVisible + seaVisible + techVisible;
-    const totalVisible = visible + otherVisible;
-    listEl.hidden = Boolean(q) && visible === 0 && otherVisible > 0;
-
-    if (listEmptyEl) {
-      if (q) {
-        if (totalVisible === 0) {
-          setEmptyCopy(listEmptyEl, '검색 결과가 없어요', '다른 번호나 상품명으로 찾아보세요.');
-          listEmptyEl.hidden = false;
-        } else {
-          listEmptyEl.hidden = true;
-        }
-      } else if (visible === 0) {
-        const copy = emptyCopy();
-        setEmptyCopy(listEmptyEl, copy.title, copy.sub);
-        listEmptyEl.hidden = false;
-      } else {
-        listEmptyEl.hidden = true;
-      }
+    // "검색 결과가 없어요" only when no section has a match. While searching,
+    // sections without a match (including the today header) are hidden so the
+    // matching card sits right under the search bar.
+    if (searching) {
+      const totalVisible = todayVisible + pastVisible + essVisible + seaVisible + techVisible;
+      if (todayEl) todayEl.hidden = todayVisible === 0;
+      if (pastEl) pastEl.hidden = pastVisible === 0;
+      if (todayEmptyEl) todayEmptyEl.hidden = true;
+      if (pastEmptyEl) pastEmptyEl.hidden = true;
+      if (searchEmptyEl) searchEmptyEl.hidden = totalVisible > 0;
+    } else {
+      if (searchEmptyEl) searchEmptyEl.hidden = true;
+      const showToday = todayTabOk;
+      if (todayEl) todayEl.hidden = !showToday;
+      if (todayEmptyEl) todayEmptyEl.hidden = !showToday || todayVisible > 0;
+      const hasPast = state.pastItems.length > 0;
+      if (pastEl) pastEl.hidden = !pastTabOk || (state.tab === 'all' && !hasPast);
+      if (pastEmptyEl) pastEmptyEl.hidden = pastVisible > 0;
     }
 
     if (jumpEl) jumpEl.hidden = !essentialsEl || essentialsEl.hidden;
@@ -223,6 +250,7 @@
   function settleLists() {
     window.setTimeout(() => {
       listEl.classList.add('settled');
+      if (pastListEl) pastListEl.classList.add('settled');
       if (essentialsListEl) essentialsListEl.classList.add('settled');
       if (seasonalListEl) seasonalListEl.classList.add('settled');
       if (techListEl) techListEl.classList.add('settled');
@@ -279,6 +307,25 @@
   }
 
   /* ---------- Data ---------- */
+  // Today's date in Asia/Seoul as YYYY-MM-DD — the key for the top "오늘 특가" area.
+  function todayKST() {
+    const parts = new Intl.DateTimeFormat('en-US', {
+      timeZone: 'Asia/Seoul', year: 'numeric', month: '2-digit', day: '2-digit',
+    }).formatToParts(new Date());
+    const get = (t) => (parts.find((p) => p.type === t) || {}).value || '';
+    return get('year') + '-' + get('month') + '-' + get('day');
+  }
+
+  function todayKSTLabel() {
+    try {
+      return new Intl.DateTimeFormat('ko-KR', {
+        timeZone: 'Asia/Seoul', month: 'long', day: 'numeric', weekday: 'short',
+      }).format(new Date());
+    } catch (err) {
+      return '';
+    }
+  }
+
   async function loadDeals() {
     showSkeletons();
     try {
@@ -289,6 +336,7 @@
       state.loaded = true;
       listEl.removeAttribute('aria-busy');
       renderList();
+      renderPast();
       renderEssentials();
       renderSeasonal();
       renderTech();
@@ -302,10 +350,19 @@
   }
 
   function applyData(data) {
+    const today = todayKST();
+    state.todayKST = today;
+    if (todayDateEl) todayDateEl.textContent = todayKSTLabel();
+
     const raw = Array.isArray(data && data.items) ? data.items : [];
     state.items = raw
       .filter((it) => it && typeof it.name === 'string' && it.name.trim())
-      .map((it, i) => normalizeItem(it, i));
+      .map((it, i) => normalizeItem(it, i, today));
+    // 안 1: only type "deal" with date === today (KST) goes to the top list;
+    // yesterday's deals and recommend items go to the ⭐ 추천템 · 지난 특가 section,
+    // keeping their original order (#001 → #005).
+    state.todayItems = state.items.filter((it) => it.isTodayDeal);
+    state.pastItems = state.items.filter((it) => !it.isTodayDeal);
 
     const rawEssentials = Array.isArray(data && data.essentials) ? data.essentials : [];
     state.essentials = rawEssentials
@@ -332,22 +389,25 @@
     }
   }
 
-  function normalizeItem(it, index) {
+  function normalizeItem(it, index, today) {
     const type = it.type === 'deal' ? 'deal' : 'recommend';
+    const isTodayDeal = type === 'deal' && typeof it.date === 'string' && it.date.trim() === (today || '');
     const price = typeof it.price === 'number'
       ? it.price.toLocaleString('ko-KR') + '원'
       : (typeof it.price === 'string' ? it.price.trim() : '');
+    const defaultBadge = type === 'deal' ? (isTodayDeal ? '오늘 특가' : '지난 특가') : '추천템';
     return {
       id: typeof it.id === 'string' && it.id ? it.id : 'item-' + index,
       code: normalizeCode(it.code),
       search: buildSearchText(it),
       type,
+      isTodayDeal,
       name: it.name.trim(),
       price,
       note: typeof it.price_note === 'string' ? it.price_note.trim() : '',
       badge: typeof it.badge === 'string' && it.badge.trim()
         ? it.badge.trim()
-        : (type === 'deal' ? '오늘 특가' : '추천템'),
+        : defaultBadge,
       image: typeof it.image === 'string' && it.image.trim() ? it.image.trim() : DEFAULT_IMAGE,
       link: pickLink(it),
       widget: pickWidget(it),
@@ -441,19 +501,32 @@
   }
 
   /* ---------- Render ---------- */
-  function visibleItems() {
-    if (state.tab === 'all') return state.items;
-    return state.items.filter((it) => it.type === state.tab);
-  }
-
+  // Top main area: 오늘 특가 only (#033~#036 on 2027-01-01).
   function renderList() {
     listEl.textContent = '';
     const frag = document.createDocumentFragment();
-    state.items.forEach((it, i) => frag.appendChild(renderCard(it, i)));
-    listEmptyEl = emptyState();
-    listEmptyEl.hidden = true;
-    frag.appendChild(listEmptyEl);
+    state.todayItems.forEach((it, i) => frag.appendChild(renderCard(it, i, { nameTag: 'h3' })));
+    todayEmptyEl = emptyBox('새 특가 준비 중이에요', '새 특가가 올라오면 이곳에 바로 보여 드릴게요.');
+    if (state.todayItems.length === 0 && state.pastItems.length === 0) {
+      setEmptyCopy(todayEmptyEl, '아직 올라온 상품이 없어요', '곧 새로운 특가와 추천템이 올라와요.');
+    }
+    todayEmptyEl.hidden = true;
+    frag.appendChild(todayEmptyEl);
     listEl.appendChild(frag);
+  }
+
+  /* ---------- Past (⭐ 추천템 · 지난 특가) ---------- */
+  // Everything in `items` that is not today's deal: yesterday's deals (#001·#002)
+  // and recommend items (#003~#005), in their original order.
+  function renderPast() {
+    if (!pastEl || !pastListEl) return;
+    pastListEl.textContent = '';
+    state.pastItems.forEach((it, i) => {
+      pastListEl.appendChild(renderCard(it, i, { cls: 'card-past', nameTag: 'h3' }));
+    });
+    pastEmptyEl = emptyBox('추천템을 준비하고 있어요', '좋은 상품이 준비되면 이곳에 보여 드릴게요.');
+    pastEmptyEl.hidden = true;
+    pastListEl.appendChild(pastEmptyEl);
   }
 
   /* ---------- Essentials (같이 담기 좋은 생필품) ---------- */
@@ -663,7 +736,7 @@
   }
 
   function badgeClass(it) {
-    if (it.type === 'deal') return 'badge badge-deal';
+    if (it.type === 'deal') return it.isTodayDeal ? 'badge badge-deal' : 'badge badge-past';
     if (it.type === 'seasonal') return 'badge badge-seasonal';
     if (it.type === 'tech') return 'badge badge-tech';
     return 'badge';
@@ -694,30 +767,29 @@
     return stage;
   }
 
-  function emptyCopy() {
-    if (state.tab === 'deal') {
-      return { title: '새 특가 준비 중이에요', sub: '새 특가가 올라오면 이곳에 바로 보여 드릴게요.' };
-    }
-    if (state.tab === 'recommend') {
-      return { title: '추천템을 준비하고 있어요', sub: '좋은 상품이 준비되면 이곳에 보여 드릴게요.' };
-    }
-    return { title: '아직 올라온 상품이 없어요', sub: '곧 새로운 특가와 추천템이 올라와요.' };
-  }
-
-  function emptyState() {
-    const copy = emptyCopy();
+  function emptyBox(title, sub) {
     const wrap = document.createElement('div');
     wrap.className = 'empty';
     wrap.innerHTML = EMPTY_ART;
-    const title = document.createElement('p');
-    title.className = 'empty-title';
-    title.textContent = copy.title;
-    const sub = document.createElement('p');
-    sub.className = 'empty-sub';
-    sub.textContent = copy.sub;
-    wrap.appendChild(title);
-    wrap.appendChild(sub);
+    const t = document.createElement('p');
+    t.className = 'empty-title';
+    t.textContent = title;
+    const s = document.createElement('p');
+    s.className = 'empty-sub';
+    s.textContent = sub;
+    wrap.appendChild(t);
+    wrap.appendChild(s);
     return wrap;
+  }
+
+  // Single "검색 결과가 없어요" notice, placed right under the tabs so it is
+  // visible even when every section (including the today header) is hidden.
+  function buildSearchEmpty() {
+    if (searchEmptyEl || !mainEl) return;
+    searchEmptyEl = emptyBox('검색 결과가 없어요', '다른 번호나 상품명으로 찾아보세요.');
+    searchEmptyEl.classList.add('search-empty');
+    searchEmptyEl.hidden = true;
+    mainEl.insertBefore(searchEmptyEl, mainEl.firstChild);
   }
 
   function showSkeletons() {
@@ -742,6 +814,9 @@
   }
 
   function showError() {
+    // Make sure the error box is visible even when the load starts on the 추천템 tab.
+    if (todayEl) todayEl.hidden = false;
+    if (pastEl) pastEl.hidden = true;
     listEl.textContent = '';
     const box = document.createElement('div');
     box.className = 'state';

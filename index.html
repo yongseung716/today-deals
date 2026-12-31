@@ -60,7 +60,24 @@
     </nav>
 
     <main id="main">
-      <section id="deal-list" class="deal-list" role="tabpanel" aria-labelledby="tab-all" aria-live="polite"></section>
+      <section id="today" class="today" aria-labelledby="today-title">
+        <div class="today-head">
+          <div class="today-title-row">
+            <h2 class="today-title" id="today-title">오늘의 특가</h2>
+            <span class="today-date" id="today-date">–</span>
+          </div>
+          <p class="today-sub">오늘 열린 특가만 모았어요</p>
+        </div>
+        <div id="deal-list" class="deal-list" role="tabpanel" aria-labelledby="tab-all" aria-live="polite"></div>
+      </section>
+
+      <section id="past" class="essentials past" aria-labelledby="past-title" hidden>
+        <div class="essentials-head">
+          <h2 class="essentials-title" id="past-title">⭐ 추천템 · 지난 특가</h2>
+          <p class="essentials-sub">지난 특가와 꾸준히 추천하는 아이템</p>
+        </div>
+        <div id="past-list" class="essentials-list past-list"></div>
+      </section>
 
       <section id="essentials" class="essentials" aria-labelledby="essentials-title" hidden>
         <div class="essentials-head">
