@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-31T17:59:00+09:00",
+  "updated_at": "2026-12-31T19:21:00+09:00",
   "disclosure": "이 페이지는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다. 가격·재고는 시점에 따라 변동될 수 있습니다.",
   "seasonal_title": "지금 딱 필요한 계절템",
   "seasonal_subtitle": "한파·겨울 필수템 모음",
@@ -214,6 +214,19 @@
     }
   ],
   "items": [
+    {
+      "id": "pungclean-drain-cleaner-2l-2",
+      "code": "033",
+      "type": "deal",
+      "name": "펑크린 배수구세정제, 2L, 2개",
+      "price": "6,920원",
+      "price_note": "와우회원가(정가 10,900원 · 쿠폰 아님) · 일반 8,660원 · 100ml당 173원 · 로켓배송 무료배송 · 골드박스(12/31 23:59 종료) · 12/31 19:18 확인 기준",
+      "date": "2026-12-31",
+      "image": "https://t3c.coupangcdn.com/thumbnails/remote/212x212ex/image/retail/images/4899781956948-eb1904e3-2513-433e-a8e5-4450d866c453.png",
+      "url": "https://www.coupang.com/vp/products/8544711287?itemId=26288206323",
+      "affiliate_url": "https://link.coupang.com/a/jVDXhzK1OS",
+      "widget_url": "https://coupa.ng/csmTyC"
+    },
     {
       "id": "dahyang-smoked-duck-600g-2",
       "code": "001",
