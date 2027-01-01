@@ -1,5 +1,5 @@
 {
-  "updated_at": "2027-01-01T15:30:00+09:00",
+  "updated_at": "2027-01-01T17:40:00+09:00",
   "disclosure": "이 페이지는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다. 가격·재고는 시점에 따라 변동될 수 있습니다.",
   "seasonal_title": "지금 딱 필요한 계절템",
   "seasonal_subtitle": "한파·겨울 필수템 모음",
@@ -343,6 +343,32 @@
       "url": "https://www.coupang.com/vp/products/9198710095?itemId=20262150486",
       "affiliate_url": "https://link.coupang.com/a/jW2eKARhzo",
       "widget_url": "https://coupa.ng/csnXqs"
+    },
+    {
+      "id": "baristarules-lowersugar-espresso-latte-250ml-3",
+      "code": "044",
+      "type": "deal",
+      "name": "바리스타룰스 로어슈거 에스프레소 라떼, 250ml, 3개",
+      "price": "3,810원",
+      "price_note": "쿠폰가 · 개당 1,270원 · 100ml당 508원 · 로켓프레시 · 평균 5,900~6,098원 대비 -36~38% · 역대 최저가급 · 17:38 확인 기준 · 변동 가능",
+      "date": "2027-01-01",
+      "image": "https://t5c.coupangcdn.com/thumbnails/remote/212x212ex/image/retail/images/324031396282110-9f120db9-cf7d-4e89-8da3-eb1d946ff014.jpg",
+      "url": "https://www.coupang.com/vp/products/8616495484?itemId=25048859714",
+      "affiliate_url": "https://link.coupang.com/a/jXbE1VYH4S",
+      "widget_url": "https://coupa.ng/csn61k"
+    },
+    {
+      "id": "uiseong-nonghyup-uiseong-jinssal-rice-10kg-1",
+      "code": "045",
+      "type": "deal",
+      "name": "의성군농협 2026년산 햅쌀 바른고을 의성진쌀 백미 상등급, 10kg, 1개",
+      "price": "25,980원",
+      "price_note": "와우회원 기준 · 100g당 260원 · 1인 최대 2개 · 로켓배송 · 평균 32,313~33,000원 대비 -19~21% · 역대 최저가 · 17:38 확인 기준 · 변동 가능",
+      "date": "2027-01-01",
+      "image": "https://thumbnail11.coupangcdn.com/thumbnails/remote/212x212ex/image/retail/images/69370036972826-e260cb4b-604e-433e-b892-9e1836bb4d4c.jpg",
+      "url": "https://www.coupang.com/vp/products/8238734773?itemId=23711550036",
+      "affiliate_url": "https://link.coupang.com/a/jXbHRKm4qa",
+      "widget_url": "https://coupa.ng/csn63m"
     },
     {
       "id": "leorex-balaclava-2p",
