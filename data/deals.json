@@ -1,5 +1,5 @@
 {
-  "updated_at": "2027-01-01T19:13:00+09:00",
+  "updated_at": "2027-01-02T08:55:00+09:00",
   "disclosure": "이 페이지는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다. 가격·재고는 시점에 따라 변동될 수 있습니다.",
   "seasonal_title": "지금 딱 필요한 계절템",
   "seasonal_subtitle": "한파·겨울 필수템 모음",
@@ -382,6 +382,58 @@
       "url": "https://www.coupang.com/vp/products/8187823028",
       "affiliate_url": "https://link.coupang.com/a/jXig9tfRM4",
       "widget_url": "https://coupa.ng/csodRT"
+    },
+    {
+      "id": "scotch-brite-anti-static-duster-200pcs",
+      "code": "048",
+      "type": "deal",
+      "name": "스카치브라이트 올뉴 정전기 청소포 200매, 1개",
+      "price": "13,170원",
+      "price_note": "와우회원가 · 일반 22,330원 · 3주~77일 평균 21,354~22,290원 대비 -38~41% · 기존 최저 19,120원 대비 약 6천 원↓ · 로켓배송 · 08:50 확인 기준 · 변동 가능",
+      "date": "2027-01-02",
+      "image": "https://t5c.coupangcdn.com/thumbnails/remote/212x212ex/image/retail/images/100701629944995-3d9c719a-0b3d-4542-8043-7ff673427f69.jpg",
+      "url": "https://www.coupang.com/vp/products/9752442531?itemId=29202040907",
+      "affiliate_url": "https://link.coupang.com/a/jYevFY9pUi",
+      "widget_url": "https://coupa.ng/csoMgo"
+    },
+    {
+      "id": "haitai-gaaramandeunbae-lowcal-340ml-24",
+      "code": "049",
+      "type": "deal",
+      "name": "해태htb 갈아만든배 저칼로리, 340ml, 24개",
+      "price": "9,620원",
+      "price_note": "와우회원가 · 일반 12,030원 · 캔당 401원 · 45~130일 평균 12,682~13,000원 대비 -24~26% · 45일·역대 최저 경신 · 로켓배송 · 08:50 확인 기준 · 변동 가능",
+      "date": "2027-01-02",
+      "image": "https://thumbnail3.coupangcdn.com/thumbnails/remote/212x212ex/image/vendor_inventory/ce61/c11830fa6c09174f2361a1296ab4c6540ad01e6a88674f10ead7c902d6dc.jpg",
+      "url": "https://www.coupang.com/vp/products/8144410150?itemId=23272190716",
+      "affiliate_url": "https://link.coupang.com/a/jYezXyBb2G",
+      "widget_url": "https://coupa.ng/csoMk1"
+    },
+    {
+      "id": "gomgom-beef-seaweed-soup-500g-4",
+      "code": "050",
+      "type": "deal",
+      "name": "gomgom 담백한 소고기 미역국, 500g, 4개",
+      "price": "8,990원",
+      "price_note": "와우회원가 · 일반 10,350원 · 봉당 2,248원 · 3개월 평균 10,785원 대비 -17% · 골드박스 와우 역대 최저 동률 · 로켓배송 · 08:50 확인 기준 · 변동 가능",
+      "date": "2027-01-02",
+      "image": "https://t5c.coupangcdn.com/thumbnails/remote/212x212ex/image/retail/images/7546936022951-2e15fda7-7206-4cd0-a433-4f6f54076c75.jpg",
+      "url": "https://www.coupang.com/vp/products/2204272330?itemId=3749077690",
+      "affiliate_url": "https://link.coupang.com/a/jYeDka6AfY",
+      "widget_url": "https://coupa.ng/csoMoz"
+    },
+    {
+      "id": "hetbahn-brown-rice-oat-konjac-150g-12",
+      "code": "051",
+      "type": "deal",
+      "name": "햇반 현미귀리곤약밥, 150g, 12개",
+      "price": "17,900원",
+      "price_note": "와우회원가 · 일반 21,400원 · 개당 1,492원 · 3주 평균 21,216~21,704원 대비 -16~18% · 최저가 근접 · 로켓배송 · 08:50 확인 기준 · 변동 가능",
+      "date": "2027-01-02",
+      "image": "https://t3c.coupangcdn.com/thumbnails/remote/212x212ex/image/retail/images/24948460644088-ee84adfb-3e0f-475b-854b-e475efcce0e2.jpg",
+      "url": "https://www.coupang.com/vp/products/6801678148?itemId=23698852124",
+      "affiliate_url": "https://link.coupang.com/a/jYeGJy9HYO",
+      "widget_url": "https://coupa.ng/csoMsg"
     },
     {
       "id": "leorex-balaclava-2p",
