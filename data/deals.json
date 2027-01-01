@@ -1,5 +1,5 @@
 {
-  "updated_at": "2027-01-01T08:19:00+09:00",
+  "updated_at": "2027-01-01T13:04:00+09:00",
   "disclosure": "이 페이지는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다. 가격·재고는 시점에 따라 변동될 수 있습니다.",
   "seasonal_title": "지금 딱 필요한 계절템",
   "seasonal_subtitle": "한파·겨울 필수템 모음",
@@ -291,6 +291,32 @@
       "url": "https://www.coupang.com/vp/products/9371774?itemId=21184770164",
       "affiliate_url": "https://link.coupang.com/a/jWvv55o67o",
       "widget_url": "https://coupa.ng/csnoaq"
+    },
+    {
+      "id": "bibigo-gunmandu-450g-4",
+      "code": "039",
+      "type": "deal",
+      "name": "비비고 군만두 (냉동), 450g, 4개입",
+      "price": "10,480원",
+      "price_note": "와우회원가 · 100g당 582원 · 로켓프레시 · 최근 3주 평균 17,765원 대비 -41% · 66일 중앙값 18,850원 대비 -44% · 역대 최저 9,980원 근접 · 12:58 확인 기준 · 변동 가능",
+      "date": "2027-01-01",
+      "image": "https://thumbnail11.coupangcdn.com/thumbnails/remote/212x212ex/image/1025_amir_coupang_oct_80k/327c/23a138ed4af1362ecf16fd9a1945a8ff5ce53aebcfb38430fd555509ae6c.jpg",
+      "url": "https://www.coupang.com/vp/products/9557353833?itemId=11833442104",
+      "affiliate_url": "https://link.coupang.com/a/jWRGgMb0zk",
+      "widget_url": "https://coupa.ng/csnKuR"
+    },
+    {
+      "id": "nongshim-ansungtangmyun-shinramyun-10p-set",
+      "code": "041",
+      "type": "deal",
+      "name": "농심 안성탕면 125g 10p + 신라면 120g 10p, 1세트, 1개",
+      "price": "13,770원",
+      "price_note": "와우회원가 · 봉당 689원 · 로켓배송 · 평소 평균 15,329~15,752원 대비 -10~12% · 역대 최저 11,000원 · 12:58 확인 기준 · 변동 가능",
+      "date": "2027-01-01",
+      "image": "https://t4c.coupangcdn.com/thumbnails/remote/212x212ex/image/retail/images/404983190519582-f140a5ed-53dd-48bf-9336-22df45cf8d8a.jpg",
+      "url": "https://www.coupang.com/vp/products/9208556336?itemId=19037467385",
+      "affiliate_url": "https://link.coupang.com/a/jWRIEwrDoq",
+      "widget_url": "https://coupa.ng/csnKxL"
     },
     {
       "id": "leorex-balaclava-2p",
