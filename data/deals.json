@@ -1,5 +1,5 @@
 {
-  "updated_at": "2027-01-02T08:55:00+09:00",
+  "updated_at": "2027-01-02T10:26:00+09:00",
   "disclosure": "이 페이지는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다. 가격·재고는 시점에 따라 변동될 수 있습니다.",
   "seasonal_title": "지금 딱 필요한 계절템",
   "seasonal_subtitle": "한파·겨울 필수템 모음",
@@ -93,6 +93,17 @@
       "url": "https://www.coupang.com/vp/products/6073583477?itemId=16021927343",
       "affiliate_url": "https://link.coupang.com/a/jURjaxwGXI",
       "widget_url": "https://coupa.ng/cslCE4"
+    },
+    {
+      "id": "innisfree-canola-honey-lip-balm-3-5g",
+      "code": "056",
+      "name": "이니스프리 유채꿀 립밤, 초보습, 3.5g, 1개",
+      "price": "5,370원",
+      "price_note": "초보습 3.5g · 로켓배송 · 82일 중 바닥가 최저 · 쿠팡 뷰티 58위 · 10:19 확인 기준 · 변동 가능",
+      "image": "https://thumbnail6.coupangcdn.com/thumbnails/remote/212x212ex/image/retail/images/80223861917274-eed1b681-b8a8-4535-969e-18d0f400258c.jpg",
+      "url": "https://www.coupang.com/vp/products/8502038937?itemId=18718087194",
+      "affiliate_url": "https://link.coupang.com/a/jYlbwU2itw",
+      "widget_url": "https://coupa.ng/csoUvf"
     }
   ],
   "tech_title": "가전·IT 특가",
@@ -211,6 +222,17 @@
       "url": "https://www.coupang.com/vp/products/9725928327?itemId=29105043162",
       "affiliate_url": "https://link.coupang.com/a/jUKxJPCoKa",
       "widget_url": "https://coupa.ng/cslzUN"
+    },
+    {
+      "id": "comet-premium-tissue-280-6",
+      "code": "054",
+      "name": "코멧 프리미엄 부드러운 천연펄프 미용티슈, 280매, 6개",
+      "price": "8,300원",
+      "price_note": "10매당 49원 · 41일 만에 최저 · 타 몰 14,450원+ · 로켓배송 · 10:19 확인 기준 · 변동 가능",
+      "image": "https://t5a.coupangcdn.com/thumbnails/remote/212x212ex/image/retail/images/77122093013719-70ddfc5b-89ad-4d50-8a88-9736577bbad0.png",
+      "url": "https://www.coupang.com/vp/products/169280601?itemId=484461399",
+      "affiliate_url": "https://link.coupang.com/a/jYk71DZrIO",
+      "widget_url": "https://coupa.ng/csoUqR"
     }
   ],
   "items": [
