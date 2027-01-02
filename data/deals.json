@@ -1,5 +1,5 @@
 {
-  "updated_at": "2027-01-02T10:26:00+09:00",
+  "updated_at": "2027-01-02T12:12:00+09:00",
   "disclosure": "이 페이지는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다. 가격·재고는 시점에 따라 변동될 수 있습니다.",
   "seasonal_title": "지금 딱 필요한 계절템",
   "seasonal_subtitle": "한파·겨울 필수템 모음",
@@ -456,6 +456,19 @@
       "url": "https://www.coupang.com/vp/products/6801678148?itemId=23698852124",
       "affiliate_url": "https://link.coupang.com/a/jYeGJy9HYO",
       "widget_url": "https://coupa.ng/csoMsg"
+    },
+    {
+      "id": "scotch-brite-basic-triple-double-sided-scrubber-8pcs",
+      "code": "061",
+      "type": "deal",
+      "name": "스카치브라이트 베이직 삼중양면 다목적 수세미, 8개입, 1개",
+      "price": "5,990원",
+      "price_note": "와우회원가 · 일반 10,080원 · 평균 8,167원 대비 -27% · 1/2 골드박스(23:59 마감)",
+      "date": "2027-01-02",
+      "image": "https://thumbnail5.coupangcdn.com/thumbnails/remote/212x212ex/image/vendor_inventory/78fe/ffe33293111143bafe4ede553d062b23b1f185ea3633e65ea29ba063f0ec.jpg",
+      "url": "https://www.coupang.com/vp/products/2140167848?itemId=3634663272",
+      "affiliate_url": "https://link.coupang.com/a/jYsYhlZJpA",
+      "widget_url": "https://coupa.ng/cso29z"
     },
     {
       "id": "leorex-balaclava-2p",
